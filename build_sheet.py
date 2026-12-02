@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 import base64, os, sys, html
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from chars import MAIN, SUPPORT, NEW
+from chars import MAIN, SUPPORT, ANIMALS
 
 D = os.path.dirname(os.path.abspath(__file__))
-I = os.path.join(D, "img")
+I = os.path.join(D, "img", "v4")
 b64 = lambda p: "data:image/png;base64," + base64.b64encode(open(p, "rb").read()).decode()
 e = html.escape
 
@@ -28,9 +28,10 @@ def card(c, img, big=True):
 </div>"""
 
 
-main_cards = "".join(card(c, os.path.join(I, f"m{i}.png")) for i, c in enumerate(MAIN))
-sup_cards = "".join(card(c, os.path.join(I, f"s{i}.png"), False) for i, c in enumerate(SUPPORT))
-new_cards = "".join(card(c, os.path.join(I, f"n{i}.png"), False) for i, c in enumerate(NEW))
+img = lambda c: os.path.join(I, c["img"] + ".png")
+main_cards = "".join(card(c, img(c)) for c in MAIN)
+sup_cards = "".join(card(c, img(c), False) for c in SUPPORT)
+ani_cards = "".join(card(c, img(c)) for c in ANIMALS)
 palette = [("#EFE8DA", "Off-white"), ("#B5A27A", "Khaki"), ("#5B7DB1", "Faded blue"),
            ("#6B4F3A", "Dusty brown"), ("#8A9A3B", "Soft green"), ("#8E3B46", "Faded maroon"), ("#F3E6CF", "Kraft cream")]
 pal = "".join(f"<div class=sw><i style='background:{h}'></i>{n}<br><small>{h}</small></div>" for h, n in palette)
@@ -52,7 +53,7 @@ h2{{font-size:38px;font-weight:900;color:#7B1E2B;margin:46px 0 18px;border-botto
 .card{{background:#fffaf0;border-radius:22px;display:flex;overflow:hidden;box-shadow:0 6px 18px #5a3a2222;border-top:12px solid var(--c)}}
 .card .pic{{background:#efe0c4;flex:0 0 230px;display:flex;align-items:flex-end;justify-content:center}}
 .card.small .pic{{flex-basis:170px}}
-.card .pic img{{width:100%;display:block}}
+.card .pic img{{width:100%;display:block}} .card.big .pic{{align-items:center}}
 .info{{padding:20px 24px;font-size:16.5px;line-height:1.45}}
 .nm{{font-size:30px;font-weight:900}} .nm small{{font-size:15px;font-weight:700;color:#9a7a5a;margin-left:8px}}
 .small .nm{{font-size:24px}} .small .info{{font-size:15px}}
@@ -72,12 +73,16 @@ footer{{text-align:center;margin-top:40px;color:#9a7a5a;font-size:15px}}
 <p>A reluctant Sachiv, a small panchayat office, and a village that slowly becomes home.</p></header>
 
 <h2>Main Cast</h2>
-<img class=lineup src="{b64(os.path.join(I,'main.png'))}">
+<img class=lineup src="{b64(os.path.join(I,'lineup_main.png'))}">
 <div style="height:26px"></div><div class=grid>{main_cards}</div>
 
 <h2>Supporting Cast</h2>
-<img class=lineup src="{b64(os.path.join(I,'support.png'))}">
+<img class=lineup src="{b64(os.path.join(I,'lineup_support.png'))}">
 <div style="height:26px"></div><div class="grid s">{sup_cards}</div>
+
+<h2>Village Animals</h2>
+<img class=lineup src="{b64(os.path.join(I,'lineup_animals.png'))}" style="width:60%;display:block;margin:0 auto">
+<div style="height:26px"></div><div class=grid>{ani_cards}</div>
 
 <h2>Who's Who: Relationships</h2>
 <div class="box rel">
@@ -85,8 +90,10 @@ footer{{text-align:center;margin-top:40px;color:#9a7a5a;font-size:15px}}
 <b>Nikhil</b> + <b>Bablu</b> + <b>Chhotu</b>: the office trio, chai and evening talks<br>
 <b>Kamla Devi</b> → slowly takes back her power from <b>Ramesh ji</b><br>
 <b>Guddi</b> ↔ <b>Nikhil</b>: shy, unspoken connection<br>
-<b>Dhaniram</b> → stirs the village against the Pradhan family; <b>MLA Laddu Singh</b> backs whoever helps him<br>
-<b>Block Saheb</b> → Nikhil's boss; <b>Masterji</b>, <b>Amma</b>, <b>Sunita Didi</b>, <b>Lallan</b>, <b>Pappu</b> → the village around them
+<b>Jagdish</b> → leads the opposition camp against the Pradhan family, with <b>Dhaniram</b> as his rumour supplier; <b>MLA Laddu Singh</b> backs whoever helps him<br>
+<b>Pappu</b> → caught between both camps, can't be bought<br>
+<b>Chameli</b> (goat) eats the office files; <b>Moti</b> (dog) guards the office, chases Chameli and barks at Jagdish<br>
+<b>Block Saheb</b> → Nikhil's boss; <b>Masterji</b>, <b>Amma</b>, <b>Sunita Didi</b>, <b>Lallan</b> → the village around them
 </div>
 
 <h2>Art &amp; Production Guide</h2>
@@ -96,7 +103,7 @@ footer{{text-align:center;margin-top:40px;color:#9a7a5a;font-size:15px}}
 <li>Off-white die-cut sticker border around characters</li>
 <li>Big expressive eyes, rosy cheeks, warm amber light</li>
 <li>Sets: panchayat office, chai stall, neem tree chaupal, handpump, fields, Dhaniram's charpai</li>
-<li>Always attach this lineup as the reference image when generating scenes</li></ul></div>
+<li>Animals never talk: only reactions, barks and bleats</li><li>Always attach the character's own sheet as the reference image when generating scenes</li></ul></div>
 <div class=box><h3>Colour palette</h3><div class=pal>{pal}</div></div>
 <div class=box><h3>Stay original ✔</h3><ul>
 <li>Use our names, the village <b>Kesarpur</b> and our own designs</li>
@@ -112,11 +119,11 @@ footer{{text-align:center;margin-top:40px;color:#9a7a5a;font-size:15px}}
 <div class=box><h3>1 · Pehla Din</h3>Nikhil arrives on his first day: no electricity, no network, a locked office. Chhotu: "Chai pee lijiye, sab ho jayega."</div>
 <div class=box><h3>2 · Signature</h3>Ramesh ji signs a file "on behalf of" Pradhan ji. Kamla Devi quietly takes the pen and signs it herself.</div>
 <div class=box><h3>3 · Exam vs Gaon</h3>Nikhil tries to study for his exam. The whole village keeps knocking on the office door with problems.</div>
-<div class=box><h3>4 · Gram Sabha</h3>Dhaniram turns a simple meeting about a handpump into a full village drama.</div>
+<div class=box><h3>4 · Gram Sabha</h3>Jagdish turns a simple meeting about a handpump into a full village drama. Dhaniram supplies the rumours.</div>
 <div class=box><h3>5 · Chhat pe Chai</h3>Evening on the office roof: Nikhil, Bablu and Chhotu, one cup of chai and one honest line.</div>
-<div class=box><h3>6 · Saheb ka Daura</h3>Block Saheb is coming. The office has 10 minutes to find every missing register.</div>
+<div class=box><h3>6 · Saheb ka Daura</h3>Block Saheb is coming. The office has 10 minutes to find every missing register. Chameli is already chewing one.</div>
 </div>
-<footer>Kesarpur Karyalay · Character Bible v3 (grounded) · Illustrations generated in ElevenLabs</footer>
+<footer>Kesarpur Karyalay · Character Bible v4 · Illustrations generated in ElevenLabs</footer>
 </div></body></html>"""
 out = os.path.join(D, "sheet.html")
 open(out, "w").write(page)

@@ -9,7 +9,7 @@ The names, faces and storylines are our own. Only generic job titles (Sachiv ji,
 
 | Sheet | File |
 |---|---|
-| Group character bible v3 (grounded) | `sheets/Kesarpur_Character_Sheet.jpg` / `.pdf` |
+| Group character bible v4 (all sheets + animals) | `sheets/Kesarpur_Character_Sheet.jpg` / `.pdf` |
 | 01 · Nikhil · Sachiv ji | `sheets/CharSheet_01_Sachiv_ji.jpg` / `.pdf` |
 | 02 · Dhaniram (Jagdish's right-hand man) | `sheets/CharSheet_02_Dhaniram.jpg` / `.pdf` |
 | 03 · Ramesh ji · Pradhan-pati | `sheets/CharSheet_03_Ramesh_ji.jpg` / `.pdf` |
@@ -21,15 +21,15 @@ The names, faces and storylines are our own. Only generic job titles (Sachiv ji,
 | 09 · Chameli · the goat | `sheets/CharSheet_09_Chameli_Goat.jpg` / `.pdf` |
 | 10 · Moti · the dog | `sheets/CharSheet_10_Moti_Dog.jpg` / `.pdf` |
 
-Still to do: an individual sheet for Bablu (Up-Pradhan). After that, update the group bible with the new designs: Jagdish becomes the main rival and Dhaniram moves to the supporting cast.
+Still to do: an individual sheet for Bablu (Up-Pradhan). The group bible uses his earlier lineup art until then.
 
 ### Files
 - `chars.py`: group cast data (main and supporting cast)
 - `sheets.py`: per-character sheet data (outfit, palette, traits, lines, drawing rules)
 - `img/`: illustrations
   - `*_model.png`: per-character model sheets
-  - `main.png`, `support.png`: lineups
-  - `m*.png`, `s*.png`: card crops
+  - `v4/`: full-body crops and lineups used by the group bible (v4)
+  - `main.png`, `support.png`, `m*.png`, `s*.png`: earlier v3 lineups and crops
   - `v2/`: earlier colourful version
 - `build_sheet.py`, `build_single.py`, `render.js`: HTML → PNG/PDF builders
 
