@@ -24,7 +24,7 @@ SHEETS['sachiv'] = dict(
     rules=["Same striped olive shirt in office scenes", "Default face = deadpan; save the smile for emotional beats"],
     rel=[("Pradhan ji", "Respectful, slowly sees her real strength"), ("Pradhan-pati", "Ego clashes → father-son bond"),
          ("Up-Pradhan", "Elder brother figure"), ("Sahayak", "Best friend, daily chai"),
-         ("Guddi", "Shy, unspoken connection"), ("Dhaniram", "Constant headache")],
+         ("Guddi", "Shy, unspoken connection"), ("Jagdish", "Constant headache")],
 )
 
 
@@ -83,7 +83,7 @@ SHEETS['ramesh'] = dict(
            "Always the red kalava on his wrist"],
     rel=[("Pradhan ji", "His wife; he signs, she slowly takes over"), ("Sachiv ji", "Ego clashes → father-son bond"),
          ("Up-Pradhan", "Trusted right hand"), ("Sahayak", "Gives orders, gets chai"),
-         ("Dhaniram", "Old enemy"), ("Guddi", "His niece, his soft spot")],
+         ("Jagdish", "Old enemy"), ("Guddi", "His niece, his soft spot")],
 )
 
 SHEETS['kamla'] = dict(
@@ -111,7 +111,7 @@ SHEETS['kamla'] = dict(
            "Default face = calm, kind confidence"],
     rel=[("Ramesh ji", "Husband; she slowly takes back her power"), ("Sachiv ji", "Treats him like a son, feeds him"),
          ("Guddi", "Her niece, her pride"), ("Up-Pradhan", "Trusts him completely"),
-         ("Dhaniram", "Her rival's target"), ("Sunita Didi", "Her ally for women's issues")],
+         ("Jagdish", "Wants her out of the chair"), ("Sunita Didi", "Her ally for women's issues")],
 )
 
 SHEETS['jagdish'] = dict(
@@ -139,7 +139,7 @@ SHEETS['jagdish'] = dict(
     rules=["Gamchha over both shoulders in every scene", "Striped blue shirt is his signature",
            "Default face = indignant, mouth half open", "Comedic rival, never truly dangerous"],
     rel=[("Pradhan ji", "Wants her out of the chair"), ("Pradhan-pati", "Old grudge, trades insults"),
-         ("Sachiv ji", "Brings him a new complaint every day"), ("Dhaniram", "His right-hand man and rumour supplier"),
+         ("Sachiv ji", "Brings him a new complaint every day"), ("Pappu", "Tries to drag him into his campaign"),
          ("MLA", "Hopes for his backing"), ("Villagers", "His audience, half amused, half convinced")],
 )
 
@@ -225,7 +225,7 @@ SHEETS['pappu'] = dict(
     rules=["Always a little dusty and rumpled", "Gamchha in summer, beanie in winter",
            "Default face = earnest, slightly worried", "Laugh WITH him, never at his poverty"],
     rel=[("Sachiv ji", "Trusts him; brings every problem to him"), ("Jagdish", "Tries to use him in his campaign"),
-         ("Dhaniram", "Keeps offering him 'deals'"), ("Pradhan ji", "Respects her; she looks out for him"),
+         ("Bablu", "Scolds him, then helps him"), ("Pradhan ji", "Respects her; she looks out for him"),
          ("Chhotu", "Shares chai and gossip"), ("Village", "Turns him into a local legend")],
 )
 

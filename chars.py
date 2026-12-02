@@ -52,10 +52,6 @@ MAIN = [
          plots="Leads the opposition camp | Hijacks every gram sabha | Election rival"),
 ]
 SUPPORT = [
-    dict(img="dhaniram", name="Dhaniram", role="Jagdish's right-hand man (rumour machine)", age="40", color="#6E6E72",
-         look="Medium build, thick black moustache, sly narrowed eyes, grey kurta, black waistcoat, white pyjama, arms crossed.",
-         persona="Hangs around the chai stall waiting for a mistake by the panchayat. Supplies Jagdish with rumours and petty schemes; big plans, small results.",
-         line="\"Hum sab samajhte hain...\"", voice="Heavy, rough; suspicious murmur that explodes into taunts."),
     dict(img="pappu", name="Pappu", role="The accidental star (poor, honest villager)", age="35", color="#2F7F86",
          look="Thin, scruffy beard, dusty khaki kurta, red-striped gamchha, teal checked lungi; cream-maroon beanie and brown sweater in winter.",
          persona="A daily-wage villager with a big heart who keeps landing in the middle of village fights. Both camps try to use him; he can't be bought.",

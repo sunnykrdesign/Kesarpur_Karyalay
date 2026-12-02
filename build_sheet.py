@@ -90,7 +90,7 @@ footer{{text-align:center;margin-top:40px;color:#9a7a5a;font-size:15px}}
 <b>Nikhil</b> + <b>Bablu</b> + <b>Chhotu</b>: the office trio, chai and evening talks<br>
 <b>Kamla Devi</b> → slowly takes back her power from <b>Ramesh ji</b><br>
 <b>Guddi</b> ↔ <b>Nikhil</b>: shy, unspoken connection<br>
-<b>Jagdish</b> → leads the opposition camp against the Pradhan family, with <b>Dhaniram</b> as his rumour supplier; <b>MLA Laddu Singh</b> backs whoever helps him<br>
+<b>Jagdish</b> → leads the opposition camp against the Pradhan family; <b>Bablu</b> shouts him down; <b>MLA Laddu Singh</b> backs whoever helps him<br>
 <b>Pappu</b> → caught between both camps, can't be bought<br>
 <b>Chameli</b> (goat) eats the office files; <b>Moti</b> (dog) guards the office, chases Chameli and barks at Jagdish<br>
 <b>Block Saheb</b> → Nikhil's boss; <b>Masterji</b>, <b>Amma</b>, <b>Sunita Didi</b>, <b>Lallan</b> → the village around them
@@ -102,7 +102,7 @@ footer{{text-align:center;margin-top:40px;color:#9a7a5a;font-size:15px}}
 <li>Layered paper-cut craft, same as the Sharma office series, but GROUNDED: plain clothes, muted colours, deadpan expressions</li>
 <li>Off-white die-cut sticker border around characters</li>
 <li>Big expressive eyes, rosy cheeks, warm amber light</li>
-<li>Sets: panchayat office, chai stall, neem tree chaupal, handpump, fields, Dhaniram's charpai</li>
+<li>Sets: panchayat office, chai stall, neem tree chaupal, handpump, fields, Bablu's charpai</li>
 <li>Animals never talk: only reactions, barks and bleats</li><li>Always attach the character's own sheet as the reference image when generating scenes</li></ul></div>
 <div class=box><h3>Colour palette</h3><div class=pal>{pal}</div></div>
 <div class=box><h3>Stay original ✔</h3><ul>
@@ -119,7 +119,7 @@ footer{{text-align:center;margin-top:40px;color:#9a7a5a;font-size:15px}}
 <div class=box><h3>1 · Pehla Din</h3>Nikhil arrives on his first day: no electricity, no network, a locked office. Chhotu: "Chai pee lijiye, sab ho jayega."</div>
 <div class=box><h3>2 · Signature</h3>Ramesh ji signs a file "on behalf of" Pradhan ji. Kamla Devi quietly takes the pen and signs it herself.</div>
 <div class=box><h3>3 · Exam vs Gaon</h3>Nikhil tries to study for his exam. The whole village keeps knocking on the office door with problems.</div>
-<div class=box><h3>4 · Gram Sabha</h3>Jagdish turns a simple meeting about a handpump into a full village drama. Dhaniram supplies the rumours.</div>
+<div class=box><h3>4 · Gram Sabha</h3>Jagdish turns a simple meeting about a handpump into a full village drama. Bablu shouts back.</div>
 <div class=box><h3>5 · Chhat pe Chai</h3>Evening on the office roof: Nikhil, Bablu and Chhotu, one cup of chai and one honest line.</div>
 <div class=box><h3>6 · Saheb ka Daura</h3>Block Saheb is coming. The office has 10 minutes to find every missing register. Chameli is already chewing one.</div>
 </div>

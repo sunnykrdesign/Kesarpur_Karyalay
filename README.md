@@ -21,7 +21,7 @@ The names, faces and storylines are our own. Only generic job titles (Sachiv ji,
 | 09 · Chameli · the goat | `sheets/CharSheet_09_Chameli_Goat.jpg` / `.pdf` |
 | 10 · Moti · the dog | `sheets/CharSheet_10_Moti_Dog.jpg` / `.pdf` |
 
-Still to do: a new individual sheet for Dhaniram (Jagdish's right-hand man). His earlier design was reassigned to Bablu, the Up-Pradhan, so the group bible uses Dhaniram's older lineup art until then.
+Every main character now has an individual sheet.
 
 ### Files
 - `chars.py`: group cast data (main and supporting cast)
