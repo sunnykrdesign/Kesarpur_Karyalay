@@ -33,6 +33,7 @@
       <feMerge><feMergeNode in="shadow"/><feMergeNode in="border"/><feMergeNode in="SourceGraphic"/><feMergeNode in="grainIn"/></feMerge>
     </filter>
     <filter id="k-soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="5"/></filter>
+    ${[2, 3, 4, 6, 8, 10, 12].map(r => `<filter id="k-blur${r}" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="${r}"/></filter>`).join('')}
     <filter id="k-paper" x="0" y="0" width="100%" height="100%">
       <feTurbulence type="fractalNoise" baseFrequency=".75" numOctaves="3" seed="9" result="n"/>
       <feColorMatrix in="n" type="matrix" values="0 0 0 0 .25  0 0 0 0 .16  0 0 0 0 .07  0 0 0 .5 -.18" result="gr"/>
@@ -55,7 +56,7 @@
     const shine = el('circle', { r: o.pr * 0.28, fill: '#fff', 'clip-path': `url(#${id})` }, grp);
     const lid = el('path', { fill: o.skin, 'clip-path': `url(#${id})` }, grp);
     const low = el('path', { fill: o.skin, 'clip-path': `url(#${id})` }, grp);
-    const rim = el('ellipse', { rx: o.rx, ry: o.ry, fill: 'none', stroke: INK, 'stroke-width': 2.2, opacity: .85 }, grp);
+    const rim = el('ellipse', { rx: o.rx, ry: o.ry, fill: 'none', stroke: INK, 'stroke-width': 2, opacity: .6 }, grp);
     const line = el('path', { fill: 'none', stroke: INK, 'stroke-width': 5.5, 'stroke-linecap': 'round' }, grp);
     return {
       set(p, blink) {
@@ -127,7 +128,7 @@
 
   // Numeric expression parameters. brow*: y offset (+down) and rotation (+ = inner end down / cross).
   // lid: upper-lid closure 0..1, slant: lid tilt (+ = inner corner lower), low: lower-lid rise, pupil: size scale.
-  const BASE_EXPR = { bL: 0, rL: 0, bR: 0, rR: 0, lid: 0, slant: 0, low: 0, pupil: 1, lookX: 0, lookY: 0, blush: 0.5, mouth: 'flat' };
+  const BASE_EXPR = { wr: 0, fur: 0, bL: 0, rL: 0, bR: 0, rR: 0, lid: 0, slant: 0, low: 0, pupil: 1, lookX: 0, lookY: 0, blush: 0.6, mouth: 'flat' };
 
   // ------------------------------------------------------------ character
   class Character {
