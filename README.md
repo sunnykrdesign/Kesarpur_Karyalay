@@ -19,6 +19,7 @@ The names, faces and storylines are our own. Only generic job titles (Sachiv ji,
 | 07 · Guddi · Pradhan's niece | `sheets/CharSheet_07_Guddi.jpg` / `.pdf` |
 | 08 · Pappu · the accidental star | `sheets/CharSheet_08_Pappu.jpg` / `.pdf` |
 | 09 · Chameli · the goat | `sheets/CharSheet_09_Chameli_Goat.jpg` / `.pdf` |
+| 10 · Moti · the dog | `sheets/CharSheet_10_Moti_Dog.jpg` / `.pdf` |
 
 Still to do: an individual sheet for Bablu (Up-Pradhan). After that, update the group bible with the new designs: Jagdish becomes the main rival and Dhaniram moves to the supporting cast.
 
@@ -39,4 +40,4 @@ python3 build_single.py img/kamla_model.png CharSheet_04_Kamla_Devi kamla
 node render.js "$PWD/CharSheet_04_Kamla_Devi.html" "$PWD/CharSheet_04_Kamla_Devi"   # -> .png + .pdf
 ```
 Requirements: Python 3, Node and Playwright (Chromium), and the Inter font at `/usr/share/fonts/opentype/inter/`.
-The sheet keys are `sachiv`, `dhaniram`, `ramesh`, `kamla`, `jagdish`, `chhotu`, `guddi`, `pappu` and `chameli`.
+The sheet keys are `sachiv`, `dhaniram`, `ramesh`, `kamla`, `jagdish`, `chhotu`, `guddi`, `pappu`, `chameli` and `moti`.

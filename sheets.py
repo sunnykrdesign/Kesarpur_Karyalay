@@ -256,3 +256,32 @@ SHEETS['chameli'] = dict(
          ("Chhotu", "Feeds her rotis; she follows him"), ("Jagdish", "Her favourite headbutt target"),
          ("Moti (dog)", "Frenemy: they chase each other daily"), ("Kids", "Ride-attempts end badly")],
 )
+
+SHEETS['moti'] = dict(
+    num="10", name="Moti", title="The Dog", role="Self-appointed guard of the panchayat office", age="4 yrs",
+    inspired="Original animal character · lean Indian desi village dog", color="#C48A3A",
+    outfit=[("Build", "Lean and athletic sighthound type: long thin legs, deep narrow chest, tucked waist, long slim neck"),
+            ("Coat", "Short smooth fawn / golden-tan coat; white blaze on face and muzzle, white chest, belly and paws"),
+            ("Head", "Narrow long muzzle, very tall pointed upright ears (small nick on one tip), warm brown eyes"),
+            ("Tail", "Curled, fluffy-tipped tail looping over his back. Tail position = his mood"),
+            ("Collar", "Faded red cloth strip tied loosely by Chhotu")],
+    palette=[("#C48A3A", "Fawn coat"), ("#F2EADB", "White blaze"), ("#1F1A17", "Black nose"),
+             ("#6B3E1E", "Brown eyes"), ("#B03A2E", "Red cloth collar"), ("#D9B48A", "Inner ear")],
+    persona="Nobody owns Moti; Moti owns the panchayat office. Sleeps under Sachiv ji's bike all afternoon, wakes up for exactly "
+            "two things: Jagdish (bark) and the Block Saheb's jeep (bark louder). Chases Chameli every morning and loses every "
+            "time. Fiercely loyal to Sachiv ji: waits at the gate in the evening and is the first to welcome him home. "
+            "Proud and dignified, until someone drops a roti.",
+    traits=["Guards the office", "Barks at Jagdish only", "Naps under the bike", "Daily Chameli chase",
+            "Loyal to Sachiv ji", "Will do anything for a roti"],
+    lines=["\"Bhau! Bhau!\" (Jagdish walks in)", "*tail thump* (Sachiv ji comes home)",
+           "*long sigh, flops under the bike*"],
+    voice="Sharp warning barks, a low growl for Jagdish, happy whines and tail thumps for Sachiv ji.",
+    expr=["Alert guard", "Lazy & sleepy", "Barking", "Happy welcome", "Guilty", "Suspicious"],
+    sets=["Under Sachiv ji's motorbike outside the office", "Panchayat office gate at sunset",
+          "Village lane chasing Chameli", "Chai stall, waiting for scraps"],
+    rules=["Always lean and long-legged, never chubby", "Ears up = alert, ears flat = guilty",
+           "Never talks: only barks and reactions", "Animal-realistic body, only the eyes & face are cartoon-expressive"],
+    rel=[("Sachiv ji", "His person; follows him everywhere"), ("Chhotu", "Feeds him, tied his red collar"),
+         ("Chameli (goat)", "Frenemy: daily chase, never wins"), ("Jagdish", "Sworn enemy, barked at on sight"),
+         ("Block Saheb", "Barks at his jeep"), ("Kids", "Lets them pat him, pretends not to enjoy it")],
+)
