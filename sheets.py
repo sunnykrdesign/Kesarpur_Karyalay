@@ -198,3 +198,32 @@ SHEETS['guddi'] = dict(
          ("Sachiv ji", "Unspoken connection"), ("Chhotu", "Teases him gently"),
          ("Jagdish", "Spreads rumours about her; she ignores him"), ("Village women", "Always guessing about her wedding")],
 )
+
+SHEETS['pappu'] = dict(
+    num="08", name="Pappu", title="The Accidental Star", role="Poor, simple villager · always caught in the middle", age="35",
+    inspired="Inspired by: the ordinary-villager-turned-local-celebrity type", color="#2F7F86",
+    outfit=[("Summer", "Faded beige/khaki loose cotton kurta-shirt, a little dusty; teal-and-blue checked lungi"),
+            ("Gamchha", "Red-and-cream striped gamchha over one shoulder"),
+            ("Winter", "Two-tone knitted beanie (cream folded over maroon), dark brown sweater over a pale printed collared shirt"),
+            ("Footwear", "Rubber chappals"),
+            ("Hair & beard", "Short, slightly untidy black hair; scruffy short black beard and moustache")],
+    palette=[("#C9B48F", "Khaki kurta"), ("#2F7F86", "Teal lungi"), ("#B5413A", "Red gamchha stripe"),
+             ("#E8DCC2", "Cream beanie"), ("#6E2A33", "Maroon cap"), ("#5A3E2B", "Brown sweater")],
+    persona="A daily-wage villager with very little money and a very big heart. Means well, speaks plainly and never quite "
+            "understands how he ended up in the middle of the latest village fight. Both camps try to use him; "
+            "he quietly refuses to be bought. One honest outburst of his makes him the most talked-about man in Kesarpur.",
+    traits=["Honest to a fault", "Wrong place, wrong time", "Can't be bought", "Plain-spoken",
+            "Proud in his own way", "Accidental celebrity"],
+    lines=["\"Humko kuch nahi pata... hum toh bas cycle theek karwane aaye the.\"",
+           "\"Paisa kam hai, par imaan poora hai.\"",
+           "\"Sab log humara hi naam kyon le rahe hain?\""],
+    voice="Slow, earnest and sincere, thick rural accent. Voice cracks slightly when he gets emotional.",
+    expr=["Earnest explaining", "Quiet & dignified", "Confused", "Shy proud smile", "Startled", "Holding back tears"],
+    sets=["Squatting by the village lane with his bicycle", "Back row of the gram sabha",
+          "Outside the panchayat office, waiting for a form", "His small mud-brick house on a winter evening"],
+    rules=["Always a little dusty and rumpled", "Gamchha in summer, beanie in winter",
+           "Default face = earnest, slightly worried", "Laugh WITH him, never at his poverty"],
+    rel=[("Sachiv ji", "Trusts him; brings every problem to him"), ("Jagdish", "Tries to use him in his campaign"),
+         ("Dhaniram", "Keeps offering him 'deals'"), ("Pradhan ji", "Respects her; she looks out for him"),
+         ("Chhotu", "Shares chai and gossip"), ("Village", "Turns him into a local legend")],
+)
