@@ -1,0 +1,31 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Cast lineup</title>
+<style>body{margin:0;background:#EFE0C4;font:600 15px/1.3 Inter,system-ui,sans-serif;color:#3b2716}
+h1{margin:20px 28px 0;font-size:30px}svg{display:block}</style></head>
+<body><h1>Kesarpur Karyalay · the cast as code rigs</h1>
+<svg id="s" width="4250" height="1280" viewBox="0 0 4250 1280"></svg>
+<script src="kesarpur.js"></script><script src="flatkit.js"></script><script src="chars/_extras.js"></script>
+<script>
+const CAST = [
+  ['nikhil_flat', 'Nikhil'], ['kamla', 'Kamla Devi'], ['bablu', 'Bablu'], ['ramesh', 'Ramesh ji'], ['jagdish', 'Jagdish'],
+  ['chhotu', 'Chhotu'], ['guddi', 'Guddi'], ['pappu', 'Pappu'], ['mla', 'MLA Laddu Singh'], ['masterji', 'Masterji'],
+  ['amma', 'Amma'], ['sunita', 'Sunita Didi'], ['lallan', 'Lallan'], ['block', 'Block Saheb'], ['chameli', 'Chameli'], ['moti', 'Moti'],
+];
+for (const [c] of CAST) document.write(`<script src="chars/${c}.js"><\/script>`);
+</script>
+<script>
+{
+  const s = document.getElementById('s'), Y = 1160;
+  K.el('rect', { x: 0, y: Y, width: 4250, height: 120, fill: '#D9C29A' }, s);
+  let x = 120;
+  const gap = { block: 330, chameli: 540, mla: 250, bablu: 240, ramesh: 230, kamla: 220, amma: 220 };
+  for (const [c, label] of CAST) {
+    const def = K.chars[c], w = gap[c] || 215;
+    K.el('ellipse', { cx: x + (c === 'chameli' || c === 'moti' ? 0 : 0), cy: Y + 4, rx: c === 'chameli' || c === 'moti' ? 160 : 90, ry: 12, fill: '#00000022' }, s);
+    new K.Character(def, s).set(Object.assign({ x, y: Y, s: 1 }, def.sheetFull || {}));
+    const t = K.el('text', { x, y: Y + 70, 'text-anchor': 'middle', 'font-size': 28, 'font-weight': 700, fill: '#3b2716' }, s);
+    t.textContent = label;
+    x += w;
+  }
+}
+</script></body></html>
