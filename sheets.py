@@ -1,0 +1,114 @@
+SHEETS = {}
+SHEETS['sachiv'] = dict(
+    num="01", name="Nikhil", title="Sachiv ji", role="Panchayat Secretary · the reluctant outsider", age="25",
+    inspired="Inspired by: the Sachiv ji type", color="#6B7B3A",
+    outfit=[("Shirt", "Olive-green full-sleeve shirt, thin dark vertical stripes, sleeves buttoned, tucked in"),
+            ("Trousers", "Dark charcoal formal trousers, plain black belt"),
+            ("Footwear", "Simple black sandals (office), chappals at home"),
+            ("Hair", "Short, neat, slightly swept up at the front; light stubble"),
+            ("Props", "Black backpack, exam-prep book, old bike, phone with 1 bar of network")],
+    palette=[("#6B7B3A", "Olive shirt"), ("#3A3F2A", "Stripe"), ("#3B3B40", "Charcoal"),
+             ("#1E1E1E", "Hair"), ("#E3B48F", "Skin"), ("#F3E6CF", "Kraft bg")],
+    persona="Engineering graduate who took the village job only because nothing better came along. "
+            "Studying for an MBA exam on the side and counting the days until he can leave. "
+            "Deadpan, honest, easily irritated, but quietly fixes everyone's problems. "
+            "Slowly, without admitting it, Kesarpur becomes home.",
+    traits=["Deadpan stare", "Dry sarcasm", "Honest to a fault", "Hates village politics",
+            "Secretly kind", "Always 'leaving soon'"],
+    lines=["\"Main yahan sirf kuch mahine ke liye hoon.\"", "\"Ye kaam Sachiv ka nahi hai.\"",
+           "\"...Theek hai. Kar dete hain.\""],
+    voice="Flat, tired, dry; urban Hindi with English words. Long pauses before reacting.",
+    expr=["Deadpan", "Shocked", "Irritated", "Rare smile", "Tired", "Suspicious"],
+    sets=["Panchayat office: metal racks, faded files, one ceiling fan", "Office roof at sunset with chai",
+          "Village road on his bike", "His small rented room with exam books"],
+    rules=["Same striped olive shirt in office scenes", "Default face = deadpan; save the smile for emotional beats"],
+    rel=[("Pradhan ji", "Respectful, slowly sees her real strength"), ("Pradhan-pati", "Ego clashes → father-son bond"),
+         ("Up-Pradhan", "Elder brother figure"), ("Sahayak", "Best friend, daily chai"),
+         ("Guddi", "Shy, unspoken connection"), ("Dhaniram", "Constant headache")],
+)
+
+
+
+SHEETS['dhaniram'] = dict(
+    num="02", name="Dhaniram", title="The Rival", role="Village troublemaker · Pradhan family's opponent", age="40",
+    inspired="Inspired by: the village rival type", color="#6E6E72",
+    outfit=[("Kurta", "Loose light-grey handloom khadi kurta, mandarin collar, top button open, sleeves slightly rolled"),
+            ("Pyjama", "Plain white cotton pyjama"),
+            ("Footwear", "Brown leather chappals"),
+            ("Hair & beard", "Thick, messy short black hair; full dense black beard and moustache; heavy eyebrows"),
+            ("Props", "Gold ring, steel tea glass, cloth bag, his charpai under the tree")],
+    palette=[("#B9B8B4", "Grey kurta"), ("#F2F0EA", "White pyjama"), ("#1C1A19", "Hair & beard"),
+             ("#D4A43A", "Gold ring"), ("#C99A73", "Skin"), ("#8A6A45", "Charpai wood")],
+    persona="Heavy-set, loud and permanently suspicious. Sits on his charpai under the tree, watching the panchayat office "
+            "and waiting for a mistake. Hates the Pradhan family, spreads rumours, and turns every gram sabha into a drama. "
+            "Wants power for himself (or for his wife). His plans are big; the results usually aren't.",
+    traits=["Suspicious stare", "Rumour machine", "Loud taunts", "Petty schemes",
+            "Fake innocence", "Election-obsessed"],
+    lines=["\"Dekh rahe ho na? Ye hai inka vikas!\"", "\"Hum sab samajhte hain...\"",
+           "\"Agla chunav dekh lena.\""],
+    voice="Heavy, rough voice. Starts in a suspicious murmur, explodes into loud taunting. Thick rural UP accent.",
+    expr=["Sly smirk", "Shocked", "Angry shout", "Whispering", "Sulking", "Fake innocent"],
+    sets=["His charpai under the big tree, opposite the office", "Gram sabha crowd, standing at the back",
+          "Chai stall with his followers", "Election rally, his own small one"],
+    rules=["Usually sitting, rarely standing", "Grey kurta in every scene", "Default face = suspicious stare",
+           "Comedic villain, never truly dangerous"],
+    rel=[("Pradhan ji", "Wants her seat"), ("Pradhan-pati", "Old enemy, constant jibes"),
+         ("Sachiv ji", "Tries to trap him with complaints"), ("MLA", "Seeks his backing"),
+         ("Pappu", "His loyal follower"), ("Villagers", "His audience for every rumour")],
+)
+
+SHEETS['ramesh'] = dict(
+    num="03", name="Ramesh ji", title="Pradhan-pati", role="Pradhan's husband · the real power, unofficially", age="58",
+    inspired="Inspired by: the Pradhan-pati type", color="#A0522D",
+    outfit=[("Outfit 1", "Loose pale-peach half-sleeve shirt with thin white check, sleeves rolled, untucked; dark brown trousers"),
+            ("Outfit 2", "Rust-brown / burnt-orange full-sleeve collared shirt (office & meetings)"),
+            ("Footwear", "Brown leather chappals"),
+            ("Hair", "Thick jet-black hair swept to one side, soft fringe, grey at the temples; salt-and-pepper moustache"),
+            ("Details", "Red kalava thread on right wrist; round belly; hands-on-hips stance")],
+    palette=[("#E9C9B0", "Peach check"), ("#A0522D", "Rust shirt"), ("#4A3A2C", "Brown trousers"),
+             ("#1C1A19", "Black hair"), ("#8C8C8C", "Grey moustache"), ("#C0392B", "Red kalava")],
+    persona="Runs the panchayat in his wife's name and loves being called 'Pradhan ji'. Clever, watchful and a little scheming: "
+            "always reading people from the corner of his eye. Proud and stubborn with Sachiv ji at first, but underneath "
+            "a warm, good-hearted man who cares for the village and slowly becomes a father figure to Nikhil.",
+    traits=["Side-eye watcher", "Hands on hips", "Local politics expert", "Stubborn ego",
+            "Good at heart", "Father figure"],
+    lines=["\"Sachiv ji, ye gaon hai. Yahan file se zyada izzat chalti hai.\"", "\"Hum sab dekh rahe hain...\"",
+           "\"Chinta mat kijiye, hum sambhal lenge.\""],
+    voice="Measured, slightly nasal rural UP accent. Calm and sly by default; firm when scolding; soft and warm in emotional scenes.",
+    expr=["Sly side-glance", "Shocked", "Scolding", "Proud", "Worried", "Fatherly smile"],
+    sets=["Panchayat office, the chair next to Sachiv ji", "Village road, hands on hips, watching everyone",
+          "His courtyard with Pradhan ji", "Gram sabha, front row"],
+    rules=["Peach check outside, rust shirt for office/meetings", "Default face = sly side-glance",
+           "Always the red kalava on his wrist"],
+    rel=[("Pradhan ji", "His wife; he signs, she slowly takes over"), ("Sachiv ji", "Ego clashes → father-son bond"),
+         ("Up-Pradhan", "Trusted right hand"), ("Sahayak", "Gives orders, gets chai"),
+         ("Dhaniram", "Old enemy"), ("Guddi", "His niece, his soft spot")],
+)
+
+SHEETS['kamla'] = dict(
+    num="04", name="Kamla Devi", title="Pradhan ji", role="Village Pradhan · grows into her power", age="62",
+    inspired="Inspired by: the Pradhan ji type", color="#2F7F7A",
+    outfit=[("Saree", "Soft cream-beige cotton saree, faded pastel paisley print (peach, sky-blue, pink), pallu over her head"),
+            ("Cardigan", "Teal-green woollen cardigan with tonal floral embroidery, over a teal blouse"),
+            ("Jewellery", "Long gold-bead necklace, small gold hoops, glass bangles"),
+            ("Details", "Orange sindoor in the parting, small red bindi"),
+            ("Stance", "Hands gently clasped, head slightly tilted, calm and dignified")],
+    palette=[("#EBDDC3", "Cream saree"), ("#F2B8A0", "Peach paisley"), ("#9CC3D8", "Sky paisley"),
+             ("#2F7F7A", "Teal cardigan"), ("#C9A24A", "Gold"), ("#E2662B", "Sindoor")],
+    persona="Elected Pradhan, but at first her husband runs everything in her name and she's happy at home. "
+            "Simple, calm and kind, with sharp common sense. Over the series she starts attending meetings, "
+            "asking questions and signing her own name, until the whole village sees who the real Pradhan is.",
+    traits=["Calm & dignified", "Sharp common sense", "Motherly warmth", "Quietly stubborn",
+            "Growing confidence", "Speaks less, means more"],
+    lines=["\"Pradhan hum hain. Signature bhi hum hi karenge.\"", "\"Sachiv ji, khana kha ke jaana.\"",
+           "\"Faisla gaon ke hit mein hoga.\""],
+    voice="Soft, warm rural UP accent; unhurried. Gets firmer and clearer as her confidence grows.",
+    expr=["Calm speaking", "Surprised", "Firm", "Motherly smile", "Worried", "Proud"],
+    sets=["Her courtyard and kitchen", "Panchayat office, the Pradhan's chair", "Gram sabha stage",
+          "Village lanes, talking to women's group"],
+    rules=["Pallu always over her head outdoors", "Teal cardigan is her signature in cooler scenes",
+           "Default face = calm, kind confidence"],
+    rel=[("Ramesh ji", "Husband; she slowly takes back her power"), ("Sachiv ji", "Treats him like a son, feeds him"),
+         ("Guddi", "Her niece, her pride"), ("Up-Pradhan", "Trusts him completely"),
+         ("Dhaniram", "Her rival's target"), ("Sunita Didi", "Her ally for women's issues")],
+)
