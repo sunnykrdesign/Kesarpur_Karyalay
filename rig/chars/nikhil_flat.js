@@ -1,117 +1,151 @@
-/* 01 · Nikhil · Sachiv ji, flat-vector style: solid shapes, no outlines, one shadow tone per colour,
-   dot eyes, big rosy nose, long thin legs, fine grain. Same rig interface as chars/nikhil.js. */
+/* 01 · Nikhil · Sachiv ji, flat-vector style.
+   Solid shapes, no outlines, one shadow tone per colour (light from the upper left), dot eyes,
+   big rosy nose, drooping shoulders, long thin legs, fine grain. Same rig interface as chars/nikhil.js. */
 (function () {
   const C = {
-    skin: '#E6A07A', skinSh: '#CB8264', stub: '#C98A72', nose: '#D9765C', noseHi: '#EA9478', cheek: '#E58A74',
-    hair: '#2B2421', hairSh: '#1D1816', hairHi: '#3E3531',
-    shirt: '#7B8350', shirtSh: '#62693D', stripe: '#59603A', collar: '#8A925C',
-    pants: '#3D3C47', pantsSh: '#2E2D37', belt: '#262220', buckle: '#B9A77A', sandal: '#2B2421', white: '#F4EEE2',
+    skin: '#E6A07A', skinSh: '#CC8466', stub: '#C98B74', nose: '#D9765C', noseHi: '#EB9A7C', cheek: '#E68A72',
+    hair: '#2B2421', hairSh: '#1B1614', hairHi: '#433833',
+    shirt: '#7B8350', shirtSh: '#636A3E', shirtDk: '#545A34', stripe: '#5A6139', collar: '#8C945E',
+    pants: '#3D3C47', pantsSh: '#2E2D37', pantsHi: '#4A4955', belt: '#262220', buckle: '#C2AE7C',
+    sandal: '#2B2421', sole: '#5B4A3E', white: '#F1EADB', pen: '#2E4A7A',
   };
-  const HIP = -480, NECK = -770;
+  const HIP = -480, NECK = -772;
 
   function build(root, { el, g, makeEye, makeBrow }) {
     const uid = 'nf' + Math.random().toString(36).slice(2, 7);
     el('defs', {}, root).innerHTML = `
-      <pattern id="${uid}-st" width="16" height="40" patternUnits="userSpaceOnUse">
-        <rect width="16" height="40" fill="${C.shirt}"/><rect width="3" height="40" fill="${C.stripe}" opacity=".55"/></pattern>
-      <pattern id="${uid}-sts" width="16" height="40" patternUnits="userSpaceOnUse">
-        <rect width="16" height="40" fill="${C.shirtSh}"/><rect width="3" height="40" fill="${C.stripe}" opacity=".7"/></pattern>`;
+      <pattern id="${uid}-st" width="15" height="40" patternUnits="userSpaceOnUse">
+        <rect width="15" height="40" fill="${C.shirt}"/><rect width="2.6" height="40" fill="${C.stripe}" opacity=".5"/></pattern>
+      <pattern id="${uid}-sts" width="15" height="40" patternUnits="userSpaceOnUse">
+        <rect width="15" height="40" fill="${C.shirtSh}"/><rect width="2.6" height="40" fill="${C.shirtDk}" opacity=".7"/></pattern>`;
     const ST = `url(#${uid}-st)`, STS = `url(#${uid}-sts)`;
+    const P = (d, fill, parent, extra) => el('path', Object.assign({ d, fill }, extra || {}), parent);
 
-    // ---- legs: long and thin, small sandals
+    // ---------------------------------------------------------------- legs
     function leg(side) {
       const hip = g(root);
-      el('path', { d: 'M-24 -10 L24 -10 L21 238 L-20 238Z', fill: C.pants }, hip);
-      el('path', { d: `M${side * 6} -10 L${side * 24} -10 L${side * 21} 238 L${side * 8} 238Z`, fill: C.pantsSh }, hip);
+      P('M-25 -12 L25 -12 L22 240 L-21 240Z', C.pants, hip);
+      P(`M${side * 8} -12 L${side * 25} -12 L${side * 22} 240 L${side * 9} 240Z`, C.pantsSh, hip);
+      P(`M${-side * 4} 0 L${-side * 2} 230`, 'none', hip, { stroke: C.pantsHi, 'stroke-width': 2.5 });          // crease
+      P(`M-21 196 Q${side * 4} 210 22 200 L22 214 Q${side * 2} 220 -21 210Z`, C.pantsSh, hip);                   // knee fold
       const knee = g(hip);
-      el('path', { d: 'M-20 -6 L21 -6 L19 226 L-19 226Z', fill: C.pants }, knee);
-      el('path', { d: `M${side * 7} -6 L${side * 21} -6 L${side * 19} 226 L${side * 8} 226Z`, fill: C.pantsSh }, knee);
+      P('M-21 -8 L22 -8 L24 222 L-23 222Z', C.pants, knee);
+      P(`M${side * 9} -8 L${side * 22} -8 L${side * 24} 222 L${side * 10} 222Z`, C.pantsSh, knee);
+      P(`M${-side * 2} 0 L${-side * 3} 210`, 'none', knee, { stroke: C.pantsHi, 'stroke-width': 2.5 });
+      P('M-24 206 L25 206 L26 222 L-25 222Z', C.pantsSh, knee);                                                  // hem
       const foot = g(knee);
-      el('path', { d: `M-20 4 L20 4 C${side * 40 + 16} 6 ${side * 46 + 6} 18 ${side * 40} 22 L${-side * 22} 22 C-24 18 -24 8 -20 4Z`, fill: C.skin }, foot);
-      el('path', { d: `M${-side * 24} 20 L${side * 48} 20 L${side * 46} 28 L${-side * 24} 28Z`, fill: C.sandal }, foot);
-      el('path', { d: `M-16 8 Q${side * 10} -2 ${side * 26} 10`, fill: 'none', stroke: C.sandal, 'stroke-width': 7, 'stroke-linecap': 'round' }, foot);
-      return { hip, knee, foot, x: side * 30, y: HIP + 10, len1: 232, len2: 222 };
+      P(`M${-side * 26} 22 L${side * 50} 22 C${side * 56} 22 ${side * 56} 32 ${side * 48} 32 L${-side * 26} 32Z`, C.sole, foot);
+      P(`M-18 2 L18 2 C${side * 36 + 10} 4 ${side * 48} 12 ${side * 46} 22 L${-side * 22} 22 C-22 14 -20 6 -18 2Z`, C.skin, foot);
+      P(`M${side * 10} 8 C${side * 26} 6 ${side * 40} 12 ${side * 46} 22 L${side * 22} 22Z`, C.skinSh, foot);
+      P(`M-14 10 Q${side * 12} -2 ${side * 30} 12`, 'none', foot, { stroke: C.sandal, 'stroke-width': 8, 'stroke-linecap': 'round' });
+      return { hip, knee, foot, x: side * 30, y: HIP + 12, len1: 236, len2: 214 };
     }
     const legL = leg(-1), legR = leg(1);
-    el('path', { d: `M-82 ${HIP - 6} L82 ${HIP - 6} L76 ${HIP + 40} Q0 ${HIP + 56} -76 ${HIP + 40}Z`, fill: C.pants }, root);
-    el('path', { d: `M30 ${HIP - 6} L82 ${HIP - 6} L76 ${HIP + 40} Q50 ${HIP + 50} 30 ${HIP + 50}Z`, fill: C.pantsSh }, root);
+    // trouser seat with belt loops, rides with the hips
+    P(`M-80 ${HIP - 6} L80 ${HIP - 6} L74 ${HIP + 40} Q0 ${HIP + 58} -74 ${HIP + 40}Z`, C.pants, root);
+    P(`M28 ${HIP - 6} L80 ${HIP - 6} L74 ${HIP + 40} Q50 ${HIP + 52} 28 ${HIP + 52}Z`, C.pantsSh, root);
+    P(`M0 ${HIP + 8} L0 ${HIP + 56}`, 'none', root, { stroke: C.pantsSh, 'stroke-width': 3 });
 
-    // ---- upper body: narrow sloping shoulders, slight belly, slouch
+    // ---------------------------------------------------------------- upper body
     const upper = g(root);
-    const torso = `M-58 -772 C-86 -762 -94 -712 -92 -640 C-90 -580 -88 -520 -82 ${HIP} L82 ${HIP} C88 -520 90 -580 92 -640 C94 -712 86 -762 58 -772 C30 -780 -30 -780 -58 -772Z`;
-    el('path', { d: torso, fill: ST }, upper);
-    el('path', { d: `M34 -776 C70 -770 90 -730 92 -640 C90 -580 88 -520 82 ${HIP} L40 ${HIP} C56 -560 60 -690 34 -776Z`, fill: STS }, upper);
-    el('path', { d: `M-82 ${HIP - 34} Q0 ${HIP - 20} 82 ${HIP - 34} L82 ${HIP} L-82 ${HIP}Z`, fill: C.shirtSh, opacity: .55 }, upper);
-    for (const y of [-720, -670, -620, -570, -520]) el('circle', { cx: 2, cy: y, r: 4, fill: C.white, opacity: .85 }, upper);
-    el('path', { d: 'M18 -690 L56 -690 L54 -650 L20 -650Z', fill: C.shirtSh }, upper);   // pocket
-    el('rect', { x: 34, y: -706, width: 4, height: 22, fill: '#2B3A5C' }, upper);           // pen
-    el('rect', { x: -84, y: HIP - 12, width: 168, height: 18, fill: C.belt }, upper);
-    el('rect', { x: -11, y: HIP - 14, width: 22, height: 22, fill: 'none', stroke: C.buckle, 'stroke-width': 4 }, upper);
+    // drooping shoulders, slim chest, shirt tucked with a little blousing over the belt
+    const torso = `M-40 -778 C-62 -772 -80 -758 -86 -732 C-92 -690 -90 -620 -86 -560 C-84 -520 -86 -500 -84 ${HIP} L84 ${HIP} C86 -500 84 -520 86 -560 C90 -620 92 -690 86 -732 C80 -758 62 -772 40 -778Z`;
+    P(torso, ST, upper);
+    P(`M30 -780 C64 -772 84 -752 86 -730 C92 -690 90 -620 86 -560 C84 -520 86 -500 84 ${HIP} L46 ${HIP} C58 -560 60 -690 30 -780Z`, STS, upper);
+    P(`M-86 ${HIP - 30} C-40 ${HIP - 14} 40 ${HIP - 14} 86 ${HIP - 30} L84 ${HIP} L-84 ${HIP}Z`, C.shirtSh, upper, { opacity: .7 });  // blousing
+    for (const [x, w] of [[-52, 12], [-14, 10], [24, 12], [60, 10]]) P(`M${x - w} ${HIP} L${x} ${HIP - 26} L${x + w} ${HIP}Z`, C.shirtDk, upper, { opacity: .55 });  // tuck folds
+    P('M-86 -640 C-74 -630 -70 -612 -74 -596 C-80 -610 -84 -624 -86 -640Z', C.shirtSh, upper);              // underarm fold
+    P('M-5 -744 L7 -744 L7 ' + HIP + ' L-5 ' + HIP + 'Z', C.shirtSh, upper, { opacity: .6 });                 // placket
+    for (const y of [-716, -668, -620, -572, -524]) el('circle', { cx: 1, cy: y, r: 4, fill: C.white }, upper);
+    P('M18 -700 L58 -700 L56 -654 C46 -648 30 -648 20 -654Z', C.shirtSh, upper);                             // pocket
+    P('M18 -700 L58 -700 L57 -688 L19 -688Z', C.shirtDk, upper, { opacity: .7 });
+    el('rect', { x: 30, y: -720, width: 5, height: 28, rx: 2, fill: C.pen }, upper);
+    el('rect', { x: 30, y: -722, width: 5, height: 6, rx: 1, fill: '#C9C2B4' }, upper);
+    // belt
+    el('rect', { x: -86, y: HIP - 12, width: 172, height: 18, fill: C.belt }, upper);
+    for (const x of [-56, 52]) el('rect', { x, y: HIP - 14, width: 7, height: 22, fill: C.pants }, upper);
+    el('rect', { x: -11, y: HIP - 14, width: 22, height: 22, rx: 2, fill: 'none', stroke: C.buckle, 'stroke-width': 4 }, upper);
 
-    // ---- head
+    // ---------------------------------------------------------------- head
     const head = g(upper);
-    el('path', { d: `M-17 -810 L-16 ${NECK + 6} L16 ${NECK + 6} L17 -810Z`, fill: C.skinSh }, head);
-    // back hair
-    el('path', { d: 'M-76 -878 C-94 -936 -64 -996 0 -998 C66 -1000 98 -940 78 -874Z', fill: C.hairSh }, head);
+    P(`M-15 -812 L-14 ${NECK + 6} L14 ${NECK + 6} L15 -812Z`, C.skin, head);
+    P(`M-15 -812 L15 -812 L15 -792 Q0 -784 -15 -792Z`, C.skinSh, head);                                       // shadow under jaw
+    // hair behind the head
+    P('M-80 -876 C-98 -930 -74 -998 0 -1000 C74 -1002 100 -936 82 -872Z', C.hairSh, head);
+    // ears
     for (const s of [-1, 1]) {
-      el('ellipse', { cx: s * 66, cy: -868, rx: 15, ry: 21, fill: C.skin }, head);
-      el('ellipse', { cx: s * 68, cy: -868, rx: 7, ry: 12, fill: C.skinSh }, head);
+      P(`M${s * 56} -888 C${s * 80} -896 ${s * 82} -852 ${s * 62} -846Z`, C.skin, head);
+      P(`M${s * 60} -880 C${s * 72} -882 ${s * 74} -860 ${s * 62} -856Z`, C.skinSh, head);
     }
-    // face: long oval, flat shadow on his left, stubble tone on the jaw
-    const faceD = 'M-64 -904 C-66 -850 -58 -812 -30 -802 C-14 -797 14 -797 30 -802 C58 -812 66 -850 64 -904 C62 -962 -62 -962 -64 -904Z';
-    el('path', { d: faceD, fill: C.skin }, head);
+    // face: egg shape, wider at the jaw
+    const faceD = 'M-60 -910 C-64 -864 -62 -824 -44 -806 C-28 -792 28 -792 44 -806 C62 -824 64 -864 60 -910 C58 -964 -58 -964 -60 -910Z';
+    P(faceD, C.skin, head);
     const cid = uid + '-f';
     el('clipPath', { id: cid }, head).appendChild(el('path', { d: faceD }));
     const fx = g(head, { 'clip-path': `url(#${cid})` });
-    el('path', { d: 'M-70 -858 C-62 -838 -44 -834 -24 -840 C-10 -836 10 -836 24 -840 C44 -834 62 -838 70 -858 L70 -790 L-70 -790Z', fill: C.stub, opacity: .75 }, fx);
-    el('path', { d: 'M30 -980 C52 -950 58 -880 46 -790 L80 -790 L80 -980Z', fill: C.skinSh, opacity: .55 }, fx);
+    P('M-70 -852 C-56 -826 -38 -828 -22 -836 C-10 -830 12 -830 24 -836 C40 -828 58 -826 70 -852 L70 -780 L-70 -780Z', C.stub, fx);  // stubble
+    P('M-16 -832 C-6 -838 8 -838 18 -832 L18 -826 C8 -830 -6 -830 -16 -826Z', C.skinSh, fx, { opacity: .5 });             // upper-lip shadow
+    P('M30 -970 C50 -930 54 -860 40 -790 L80 -790 L80 -970Z', C.skinSh, fx, { opacity: .6 });                              // turned side
+    P('M-70 -934 C-50 -916 -20 -914 4 -920 C20 -922 40 -918 70 -930 L70 -970 L-70 -970Z', C.skinSh, fx, { opacity: .55 }); // under the fringe
     const blushL = el('ellipse', { cx: -36, cy: -852, rx: 13, ry: 8, fill: C.cheek }, head);
-    const blushR = el('ellipse', { cx: 40, cy: -852, rx: 13, ry: 8, fill: C.cheek }, head);
-    // eyes: small whites with dot pupils and heavy lids; brows short and thick
-    const eo = { rx: 14, ry: 14, pr: 6.5, skin: C.skin, rim: 0, lidInk: C.hairSh, lidW: 4 };
-    const eyeL = makeEye(head, { ...eo, x: -24, y: -884, side: -1 });
-    const eyeR = makeEye(head, { ...eo, x: 26, y: -884, side: 1 });
-    const browD = 'M-20 4 C-18 -4 -4 -8 10 -7 C18 -6 22 -2 22 4 C14 2 4 2 -6 4 C-12 5 -16 8 -20 8Z';
-    const browL = makeBrow(head, { x: -24, y: -908, side: -1, color: C.hair, d: browD });
-    const browR = makeBrow(head, { x: 26, y: -908, side: 1, color: C.hair, d: browD });
-    // the nose: big, rosy, overlapping the cheeks
-    el('ellipse', { cx: 4, cy: -856, rx: 19, ry: 16, fill: C.nose }, head);
-    el('ellipse', { cx: -2, cy: -862, rx: 7, ry: 5, fill: C.noseHi }, head);
-    const mouth = el('g', { transform: 'translate(2 -822) scale(.72)' }, head);
-    // hair: a few big flat lobes, swept to one side, darker underside
+    const blushR = el('ellipse', { cx: 38, cy: -852, rx: 12, ry: 8, fill: C.cheek }, head);
+    const eo = { rx: 14.5, ry: 14.5, pr: 6.5, skin: C.skin, rim: 0, lidInk: C.hairSh, lidW: 4 };
+    const eyeL = makeEye(head, { ...eo, x: -23, y: -882, side: -1 });
+    const eyeR = makeEye(head, { ...eo, x: 25, y: -882, side: 1 });
+    const browD = 'M-21 4 C-19 -5 -4 -9 10 -8 C18 -7 23 -3 23 4 C14 1 4 1 -6 3 C-12 5 -17 8 -21 8Z';
+    const browL = makeBrow(head, { x: -23, y: -907, side: -1, color: C.hair, d: browD });
+    const browR = makeBrow(head, { x: 25, y: -907, side: 1, color: C.hair, d: browD });
+    // nose: big and rosy, sits low and overlaps the cheeks
+    el('ellipse', { cx: 4, cy: -851, rx: 18, ry: 15, fill: C.nose }, head);
+    P('M14 -862 C22 -856 22 -844 12 -838 C18 -846 18 -854 14 -862Z', C.skinSh, head, { opacity: .5 });
+    el('ellipse', { cx: -2, cy: -858, rx: 6.5, ry: 4.5, fill: C.noseHi }, head);
+    const mouth = el('g', { transform: 'translate(2 -818) scale(.72)' }, head);
+    // hair: a tousled mop of big flat lobes, fringe swept to his right, highlight on the lit side
     const hair = g(head);
-    el('path', { d: 'M-76 -884 C-90 -930 -80 -980 -40 -998 C-20 -1020 30 -1018 52 -1000 C84 -990 96 -950 80 -896 C76 -910 70 -920 62 -926 C52 -914 36 -912 24 -922 C14 -906 -4 -904 -14 -918 C-26 -902 -46 -902 -54 -916 C-62 -902 -70 -894 -76 -884Z', fill: C.hair }, hair);
-    el('path', { d: 'M-46 -992 C-70 -1006 -66 -1026 -44 -1020 C-36 -1036 -12 -1034 -10 -1016 C2 -1030 26 -1028 26 -1012 C42 -1020 62 -1008 58 -990Z', fill: C.hair }, hair);
-    el('path', { d: 'M76 -940 C96 -936 102 -920 90 -906 C88 -918 82 -928 74 -930Z', fill: C.hair }, hair);
-    el('path', { d: 'M-80 -930 C-100 -926 -104 -906 -92 -896 C-90 -910 -84 -920 -78 -922Z', fill: C.hair }, hair);
-    el('path', { d: 'M-54 -916 C-60 -930 -40 -950 -24 -946 C-34 -936 -40 -926 -40 -912Z', fill: C.hairSh }, hair);
-    el('path', { d: 'M24 -922 C30 -944 56 -950 70 -936 C58 -936 50 -930 40 -918Z', fill: C.hairSh }, hair);
-    el('path', { d: 'M-30 -990 C-6 -1004 30 -1000 52 -982', fill: 'none', stroke: C.hairHi, 'stroke-width': 4, 'stroke-linecap': 'round' }, hair);
-    el('path', { d: 'M-62 -950 C-56 -972 -40 -984 -22 -988', fill: 'none', stroke: C.hairHi, 'stroke-width': 4, 'stroke-linecap': 'round' }, hair);
+    P('M-80 -880 C-94 -912 -92 -952 -72 -976 C-64 -1000 -38 -1010 -18 -1002 C-4 -1018 24 -1018 36 -1004 C58 -1010 82 -992 84 -968 C100 -952 98 -916 84 -886 C80 -900 74 -912 64 -920 C52 -932 34 -940 16 -940 C-10 -942 -36 -938 -54 -928 C-66 -918 -74 -900 -80 -880Z', C.hair, hair);
+    P('M-40 -1004 C-50 -1024 -30 -1032 -20 -1014 C-14 -1030 6 -1030 8 -1012Z', C.hair, hair);                                      // crown flicks
+    P('M18 -1010 C22 -1028 44 -1030 46 -1004Z', C.hair, hair);
+    P('M-84 -940 C-104 -938 -110 -912 -96 -898 C-94 -914 -88 -926 -80 -930Z', C.hair, hair);                                              // side flicks
+    P('M86 -948 C106 -942 110 -918 96 -906 C94 -920 90 -932 82 -936Z', C.hair, hair);
+    // fringe locks falling over the forehead
+    P('M36 -996 C6 -976 -26 -956 -50 -914 C-30 -930 -8 -940 12 -944 C28 -960 36 -976 36 -996Z', C.hair, hair);
+    P('M58 -982 C48 -952 36 -936 16 -914 C40 -924 58 -938 66 -962Z', C.hair, hair);
+    P('M-38 -984 C-56 -964 -64 -944 -66 -918 C-54 -934 -44 -948 -28 -960Z', C.hair, hair);
+    // depth: darker underside of the locks, lighter lit crown
+    P('M-50 -914 C-30 -930 -8 -940 12 -944 C0 -936 -20 -928 -50 -914Z', C.hairSh, hair);
+    P('M16 -914 C40 -924 58 -938 66 -962 C62 -944 48 -928 16 -914Z', C.hairSh, hair);
+    P('M-64 -966 C-54 -990 -28 -1002 -6 -996 C-28 -990 -46 -980 -56 -960Z', C.hairHi, hair);
+    P('M14 -1000 C30 -1004 50 -996 60 -982 C48 -990 32 -994 14 -1000Z', C.hairHi, hair);
+    P('M-8 -982 C10 -986 24 -982 30 -972 C16 -976 4 -976 -8 -982Z', C.hairHi, hair);
 
-    // ---- collar over the neck
+    // ---------------------------------------------------------------- collar over the neck
     const collar = g(upper);
-    el('path', { d: 'M-18 -778 L0 -742 L18 -778Z', fill: C.skinSh }, collar);
-    for (const s of [-1, 1]) el('path', { d: `M${s * 22} -782 L${s * 2} -740 L${s * 36} -752 L${s * 42} -776Z`, fill: s < 0 ? C.collar : C.shirtSh }, collar);
+    P('M-17 -782 L0 -744 L17 -782Z', C.skinSh, collar);
+    P('M-22 -786 L-2 -742 L-34 -752 L-44 -780Z', C.collar, collar);
+    P('M22 -786 L2 -742 L34 -752 L44 -780Z', C.shirtSh, collar);
 
-    // ---- arms: thin sleeves, simple mitten hands
+    // ---------------------------------------------------------------- arms
     function arm(side) {
+      const lit = side < 0, fill = lit ? ST : STS;
       const sh = g(upper);
-      el('path', { d: 'M-17 -10 C-20 50 -18 110 -15 156 L15 156 C18 110 20 50 17 -10 C10 -20 -10 -20 -17 -10Z', fill: side > 0 ? STS : ST }, sh);
+      P('M-18 -12 C-22 50 -20 110 -16 160 L16 160 C20 110 22 50 18 -12 C10 -24 -10 -24 -18 -12Z', fill, sh);
+      P(`M${side * 4} -16 C${side * 20} -8 ${side * 22} 100 ${side * 16} 160 L${side * 6} 160Z`, lit ? C.shirtSh : C.shirtDk, sh, { opacity: .55 });
       const elb = g(sh);
-      el('path', { d: 'M-15 -6 L-14 132 L14 132 L15 -6Z', fill: side > 0 ? STS : ST }, elb);
-      el('rect', { x: -16, y: 120, width: 32, height: 18, fill: side > 0 ? C.shirtSh : C.collar }, elb);
+      P('M-16 -8 L-15 134 L15 134 L16 -8Z', fill, elb);
+      P(`M-16 -6 Q0 6 16 -6 L16 6 Q0 14 -16 6Z`, lit ? C.shirtSh : C.shirtDk, elb, { opacity: .6 });                   // elbow crease
+      el('rect', { x: -17, y: 120, width: 34, height: 20, rx: 3, fill: lit ? C.collar : C.shirtSh }, elb);
+      el('circle', { cx: -side * 9, cy: 131, r: 3, fill: C.white }, elb);
       const hand = g(elb);
-      el('path', { d: 'M-13 -4 C-17 20 -14 40 0 44 C14 44 17 22 14 -4Z', fill: C.skin }, hand);
-      el('path', { d: `M${-side * 12} 4 C${-side * 24} 14 ${-side * 22} 28 ${-side * 12} 28Z`, fill: C.skin }, hand);
-      el('path', { d: `M${side * 4} 0 C${side * 14} 14 ${side * 12} 34 0 42 C14 40 16 20 14 -4Z`, fill: C.skinSh, opacity: .6 }, hand);
-      return { sh, el: elb, hand, x: side * 72, y: -752, len1: 150, len2: 132 };
+      P('M-14 -4 C-19 22 -16 44 0 48 C16 48 19 24 15 -4Z', C.skin, hand);
+      P(`M${-side * 13} 4 C${-side * 27} 14 ${-side * 25} 30 ${-side * 13} 31Z`, C.skin, hand);                       // thumb
+      P(`M${side * 4} 0 C${side * 15} 14 ${side * 13} 36 0 46 C15 44 18 22 15 -4Z`, C.skinSh, hand, { opacity: .65 });
+      return { sh, el: elb, hand, x: side * 74, y: -746, len1: 154, len2: 134 };
     }
     const armL = arm(-1), armR = arm(1);
     return { upper, head, armL, armR, legL, legR, eyeL, eyeR, browL, browR, mouth, blushL, blushR };
   }
 
-  // Small, dark flat mouths that suit this style (used for rests; visemes come from the engine).
+  // Small, dark flat mouths that suit this style.
   const LIP = '#5A2A24';
   const rests = {
     flat: () => `<path d="M-14 0 Q0 -1 14 0" fill="none" stroke="${LIP}" stroke-width="5" stroke-linecap="round"/>`,
@@ -125,8 +159,8 @@
   K.chars.nikhil_flat = {
     name: 'Nikhil (flat style)', build, hip: HIP, neck: NECK, filter: 'url(#k-grain)', rests,
     bg: '#B7A07C', ground: '#9A8463',
-    fullBox: '-170 -1060 340 1090', headBox: '-120 -1060 240 300', mouthBox: '-50 -890 100 90',
-    rest: { x: 0, y: 0, s: 1, flip: false, lean: 0, head: 0, nod: 0, armL: [5, -4, 0], armR: [-5, 4, 0], legL: [1, -1, 0], legR: [-1, 1, 0], expr: 'deadpan', blink: 0 },
+    fullBox: '-170 -1070 340 1100', headBox: '-125 -1065 250 300', mouthBox: '-50 -890 100 90',
+    rest: { x: 0, y: 0, s: 1, flip: false, lean: -1, head: 3, nod: 0, armL: [5, -5, 0], armR: [-4, 6, 0], legL: [1, -1, 0], legR: [-2, 2, 0], expr: 'deadpan', blink: 0 },
     expressions: {
       deadpan: { lid: 0.5, bL: 2, bR: 2, mouth: 'flat', blush: .8 },
       shocked: { lid: 0, bL: -10, bR: -10, rL: -6, rR: -6, pupil: .8, mouth: 'o', blush: 1 },

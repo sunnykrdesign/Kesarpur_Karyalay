@@ -79,7 +79,7 @@
   function captions(svg) {
     const G = g(svg, { opacity: 0 });
     const bg = el('rect', { x: 90, y: 1650, width: 900, height: 120, rx: 22, fill: '#FFF8EC', filter: 'url(#k-set)' }, G);
-    const t = el('text', { x: 540, y: 1724, 'text-anchor': 'middle', 'font-family': 'Inter, sans-serif', 'font-weight': 800, 'font-size': 50, fill: '#2B1C10' }, G);
+    const t = el('text', { x: 540, y: 1724, 'text-anchor': 'middle', 'font-family': 'Inter, sans-serif', 'font-weight': 800, 'font-size': 42, fill: '#2B1C10' }, G);
     const who = el('text', { x: 130, y: 1640, 'font-family': 'Inter, sans-serif', 'font-weight': 800, 'font-size': 30, fill: '#8E2B36' }, G);
     return ln => {
       if (!ln) { G.setAttribute('opacity', 0); return; }
