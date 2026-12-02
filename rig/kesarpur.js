@@ -32,6 +32,12 @@
       <feComposite in="grain" in2="SourceAlpha" operator="in" result="grainIn"/>
       <feMerge><feMergeNode in="shadow"/><feMergeNode in="border"/><feMergeNode in="SourceGraphic"/><feMergeNode in="grainIn"/></feMerge>
     </filter>
+    <filter id="k-grain" x="-5%" y="-5%" width="110%" height="110%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="2" seed="3" result="n"/>
+      <feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .3 -.12" result="g"/>
+      <feComposite in="g" in2="SourceAlpha" operator="in" result="gi"/>
+      <feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="gi"/></feMerge>
+    </filter>
     <filter id="k-soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="5"/></filter>
     ${[2, 3, 4, 6, 8, 10, 12].map(r => `<filter id="k-blur${r}" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="${r}"/></filter>`).join('')}
     <filter id="k-paper" x="0" y="0" width="100%" height="100%">
@@ -56,8 +62,8 @@
     const shine = el('circle', { r: o.pr * 0.28, fill: '#fff', 'clip-path': `url(#${id})` }, grp);
     const lid = el('path', { fill: o.skin, 'clip-path': `url(#${id})` }, grp);
     const low = el('path', { fill: o.skin, 'clip-path': `url(#${id})` }, grp);
-    const rim = el('ellipse', { rx: o.rx, ry: o.ry, fill: 'none', stroke: INK, 'stroke-width': 2, opacity: .6 }, grp);
-    const line = el('path', { fill: 'none', stroke: INK, 'stroke-width': 5.5, 'stroke-linecap': 'round' }, grp);
+    const rim = el('ellipse', { rx: o.rx, ry: o.ry, fill: 'none', stroke: INK, 'stroke-width': o.rim == null ? 2 : o.rim, opacity: o.rim === 0 ? 0 : .6 }, grp);
+    const line = el('path', { fill: 'none', stroke: o.lidInk || INK, 'stroke-width': o.lidW || 5.5, 'stroke-linecap': 'round' }, grp);
     return {
       set(p, blink) {
         const { rx, ry } = o, s = o.side;
@@ -135,7 +141,7 @@
     constructor(def, svgParent) {
       this.def = def;
       defs(svgParent.ownerSVGElement || svgParent);
-      this.root = g(svgParent, { filter: 'url(#k-sticker)' });
+      this.root = g(svgParent, def.filter === null ? {} : { filter: def.filter || 'url(#k-sticker)' });
       this.parts = def.build(this.root, { el, g, makeEye, makeBrow, INK });
       this.mouthKey = null;
       this.pose = Object.assign({}, def.rest);
