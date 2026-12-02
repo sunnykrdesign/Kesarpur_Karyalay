@@ -29,32 +29,33 @@ SHEETS['sachiv'] = dict(
 
 
 
-SHEETS['dhaniram'] = dict(
-    num="02", name="Dhaniram", title="The Rival", role="Village troublemaker · Pradhan family's opponent", age="40",
-    inspired="Inspired by: the village rival type", color="#6E6E72",
-    outfit=[("Kurta", "Loose light-grey handloom khadi kurta, mandarin collar, top button open, sleeves slightly rolled"),
+SHEETS['bablu'] = dict(
+    num="02", name="Bablu", title="Up-Pradhan", role="Deputy Pradhan · loud voice, big heart", age="45",
+    inspired="Inspired by: the Up-Pradhan type", color="#7A6A5A",
+    outfit=[("Kurta", "Loose light-grey handloom khadi kurta, mandarin collar, top button open, sleeves rolled"),
             ("Pyjama", "Plain white cotton pyjama"),
             ("Footwear", "Brown leather chappals"),
             ("Hair & beard", "Thick, messy short black hair; full dense black beard and moustache; heavy eyebrows"),
-            ("Props", "Gold ring, steel tea glass, cloth bag, his charpai under the tree")],
+            ("Props", "Gold ring, steel tea glass, folded gamchha, his charpai under the neem tree")],
     palette=[("#B9B8B4", "Grey kurta"), ("#F2F0EA", "White pyjama"), ("#1C1A19", "Hair & beard"),
              ("#D4A43A", "Gold ring"), ("#C99A73", "Skin"), ("#8A6A45", "Charpai wood")],
-    persona="Heavy-set, loud and permanently suspicious. Sits on his charpai under the tree, watching the panchayat office "
-            "and waiting for a mistake. Hates the Pradhan family, spreads rumours, and turns every gram sabha into a drama. "
-            "Wants power for himself (or for his wife). His plans are big; the results usually aren't.",
-    traits=["Suspicious stare", "Rumour machine", "Loud taunts", "Petty schemes",
-            "Fake innocence", "Election-obsessed"],
-    lines=["\"Dekh rahe ho na? Ye hai inka vikas!\"", "\"Hum sab samajhte hain...\"",
-           "\"Agla chunav dekh lena.\""],
-    voice="Heavy, rough voice. Starts in a suspicious murmur, explodes into loud taunting. Thick rural UP accent.",
-    expr=["Sly smirk", "Shocked", "Angry shout", "Whispering", "Sulking", "Fake innocent"],
-    sets=["His charpai under the big tree, opposite the office", "Gram sabha crowd, standing at the back",
-          "Chai stall with his followers", "Election rally, his own small one"],
-    rules=["Usually sitting, rarely standing", "Grey kurta in every scene", "Default face = suspicious stare",
-           "Comedic villain, never truly dangerous"],
-    rel=[("Pradhan ji", "Wants her seat"), ("Pradhan-pati", "Old enemy, constant jibes"),
-         ("Sachiv ji", "Tries to trap him with complaints"), ("MLA", "Seeks his backing"),
-         ("Pappu", "His loyal follower"), ("Villagers", "His audience for every rumour")],
+    persona="The Up-Pradhan: second-in-command of the panchayat and the loudest voice in the office. Holds court from his charpai "
+            "under the neem tree, grumbles about everything and scolds everyone, especially Jagdish's camp. Blunt and short-tempered "
+            "on the outside, soft and loyal on the inside: the first to stand by Sachiv ji and the Pradhan family when it matters. "
+            "Carries quiet pain he rarely talks about, which gives the series its most emotional moments.",
+    traits=["Loud but loyal", "Charpai court", "Scolds everyone", "Hates Jagdish's drama",
+            "Secretly emotional", "Fiercely protective"],
+    lines=["\"Sab theek ho jayega, Sachiv ji.\"", "\"Hum Up-Pradhan hain, mazaak nahi!\"",
+           "\"Chai lao pehle, phir baat karenge.\""],
+    voice="Heavy, rough voice; booming when angry, surprisingly soft in emotional scenes. Thick rural UP accent.",
+    expr=["Thinking", "Shocked", "Scolding", "Bored", "Sulking", "Daydreaming"],
+    sets=["His charpai under the neem tree, opposite the office", "Panchayat office, next to Pradhan ji's chair",
+          "Office roof in the evening with Sachiv ji and Chhotu", "Gram sabha, standing up to shout down Jagdish"],
+    rules=["Usually sitting on his charpai", "Grey kurta in every scene", "Default face = grumpy frown",
+           "Loud on the outside, warm underneath"],
+    rel=[("Pradhan ji", "Her loyal deputy"), ("Pradhan-pati", "Old friend, argues daily"),
+         ("Sachiv ji", "Scolds him, protects him"), ("Chhotu", "Sends him for chai every hour"),
+         ("Jagdish", "Sworn opponent, shouts him down"), ("Villagers", "Come to him first with every problem")],
 )
 
 SHEETS['ramesh'] = dict(

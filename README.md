@@ -11,7 +11,7 @@ The names, faces and storylines are our own. Only generic job titles (Sachiv ji,
 |---|---|
 | Group character bible v4 (all sheets + animals) | `sheets/Kesarpur_Character_Sheet.jpg` / `.pdf` |
 | 01 · Nikhil · Sachiv ji | `sheets/CharSheet_01_Sachiv_ji.jpg` / `.pdf` |
-| 02 · Dhaniram (Jagdish's right-hand man) | `sheets/CharSheet_02_Dhaniram.jpg` / `.pdf` |
+| 02 · Bablu · Up-Pradhan | `sheets/CharSheet_02_Bablu_Up-Pradhan.jpg` / `.pdf` |
 | 03 · Ramesh ji · Pradhan-pati | `sheets/CharSheet_03_Ramesh_ji.jpg` / `.pdf` |
 | 04 · Kamla Devi · Pradhan ji | `sheets/CharSheet_04_Kamla_Devi.jpg` / `.pdf` |
 | 05 · Jagdish (main rival) | `sheets/CharSheet_05_Jagdish.jpg` / `.pdf` |
@@ -21,7 +21,7 @@ The names, faces and storylines are our own. Only generic job titles (Sachiv ji,
 | 09 · Chameli · the goat | `sheets/CharSheet_09_Chameli_Goat.jpg` / `.pdf` |
 | 10 · Moti · the dog | `sheets/CharSheet_10_Moti_Dog.jpg` / `.pdf` |
 
-Still to do: an individual sheet for Bablu (Up-Pradhan). The group bible uses his earlier lineup art until then.
+Still to do: a new individual sheet for Dhaniram (Jagdish's right-hand man). His earlier design was reassigned to Bablu, the Up-Pradhan, so the group bible uses Dhaniram's older lineup art until then.
 
 ### Files
 - `chars.py`: group cast data (main and supporting cast)
@@ -40,4 +40,4 @@ python3 build_single.py img/kamla_model.png CharSheet_04_Kamla_Devi kamla
 node render.js "$PWD/CharSheet_04_Kamla_Devi.html" "$PWD/CharSheet_04_Kamla_Devi"   # -> .png + .pdf
 ```
 Requirements: Python 3, Node and Playwright (Chromium), and the Inter font at `/usr/share/fonts/opentype/inter/`.
-The sheet keys are `sachiv`, `dhaniram`, `ramesh`, `kamla`, `jagdish`, `chhotu`, `guddi`, `pappu`, `chameli` and `moti`.
+The sheet keys are `sachiv`, `bablu`, `ramesh`, `kamla`, `jagdish`, `chhotu`, `guddi`, `pappu`, `chameli` and `moti`.
