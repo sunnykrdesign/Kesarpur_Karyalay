@@ -41,3 +41,12 @@ node render.js "$PWD/CharSheet_04_Kamla_Devi.html" "$PWD/CharSheet_04_Kamla_Devi
 ```
 Requirements: Python 3, Node and Playwright (Chromium), and the Inter font at `/usr/share/fonts/opentype/inter/`.
 The sheet keys are `sachiv`, `bablu`, `ramesh`, `kamla`, `jagdish`, `chhotu`, `guddi`, `pappu`, `chameli` and `moti`.
+
+## Episodes
+
+| Ep | Title | File | How it's made |
+|---|---|---|---|
+| 1 | Pehla Din (72s, 9:16) | `anim/ep1/Kesarpur_Ep1_Pehla_Din.mp4` | Puppets cut from the sheets (`anim/cutout.py`) on code-drawn sets (`anim/ep1/render_ep1.py`). ElevenLabs only for voices, a 25s music loop and 3 animal SFX (`anim/ep1/assets/`); other SFX are synthesised. |
+
+Voices: Nikhil – Rohit Kumar · Bablu – Bhola (gruff, comic) · Chhotu – Guddu (cheerful).
+Re-render: `python3 anim/cutout.py && python3 anim/ep1/render_ep1.py` (trimmed voice WAVs are rebuilt automatically into `anim/work/ep1/`).
