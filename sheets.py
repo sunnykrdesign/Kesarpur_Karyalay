@@ -141,3 +141,31 @@ SHEETS['jagdish'] = dict(
          ("Sachiv ji", "Brings him a new complaint every day"), ("Dhaniram", "His right-hand man and rumour supplier"),
          ("MLA", "Hopes for his backing"), ("Villagers", "His audience, half amused, half convinced")],
 )
+
+SHEETS['chhotu'] = dict(
+    num="06", name="Chhotu", title="Sahayak", role="Panchayat office helper · Sachiv ji's best friend", age="28",
+    inspired="Inspired by: the office sahayak type", color="#7A2E3A",
+    outfit=[("Outfit 1", "Maroon-and-black small-check full-sleeve collared shirt, sleeves buttoned; dark trousers"),
+            ("Outfit 2", "Bright green-and-black checked half-sleeve shirt worn open over a black t-shirt (office days)"),
+            ("Footwear", "Brown chappals"),
+            ("Hair", "Thick, voluminous wavy black hair puffed up on top with a side sweep; thin neat moustache"),
+            ("Details", "Thin red thread necklace with a small brass pendant, red kalava on the wrist, silver wristwatch, pen in pocket")],
+    palette=[("#7A2E3A", "Maroon check"), ("#2F8F4E", "Green check"), ("#1E1E1E", "Black tee & hair"),
+             ("#B8BCC2", "Silver watch"), ("#C0392B", "Red thread"), ("#9A6A48", "Skin")],
+    persona="Simple, innocent and endlessly loyal to Sachiv ji. Knows every villager, every shortcut and every bit of gossip, "
+            "and solves half the office's problems with a glass of chai. Laughs easily and loudly, panics just as fast. "
+            "Newly married and can't stop talking about his wife. Funny without ever trying to be.",
+    traits=["Big laugh", "Chai for every crisis", "Knows everyone", "Innocent mix-ups",
+            "Panics fast", "Loyal to the core"],
+    lines=["\"Sachiv ji, chai pee lijiye, sab ho jayega.\"", "\"Arre, ye toh humare gaon ka mamla hai!\"",
+           "\"Hamari wife bhi yahi bolti hai.\""],
+    voice="Cheerful and quick, local UP accent. Laughs mid-sentence; voice jumps high when he panics.",
+    expr=["Big laugh", "Sly smile", "Serious listening", "Confused", "Shy smile", "Panicked"],
+    sets=["Panchayat office, at his small desk by the window", "Making chai in the office corner",
+          "Office roof in the evening with Sachiv ji and Bablu", "Riding pillion on Sachiv ji's bike"],
+    rules=["Hair always big and puffed up", "A steel tea glass close by in most scenes",
+           "Default face = wide friendly grin", "Never mean, never sarcastic"],
+    rel=[("Sachiv ji", "Best friend, takes care of him"), ("Bablu", "Office trio, evening chai partner"),
+         ("Pradhan-pati", "Respects him, a little scared of him"), ("Jagdish", "Avoids him at all costs"),
+         ("His wife", "Mentioned in every second sentence"), ("Villagers", "Knows every one of them by name")],
+)
