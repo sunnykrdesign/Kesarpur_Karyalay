@@ -1,0 +1,52 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Rig model sheet</title>
+<style>
+body{margin:0;background:#EFE0C4;font:15px/1.4 system-ui,sans-serif;color:#3b2716}
+.wrap{padding:24px;display:grid;grid-template-columns:330px 1fr;gap:16px;width:1500px}
+h1{grid-column:1/-1;margin:0;font-size:30px}
+.box{background:#E8D5B2;border-radius:14px}
+.heads{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.cap{text-align:center;font-weight:600;padding:2px 0 8px}
+.vis{grid-column:1/-1;display:grid;grid-template-columns:repeat(9,1fr);gap:8px}
+svg{display:block;width:100%;height:auto}
+</style></head>
+<body>
+<div class="wrap" id="w"><h1 id="t"></h1>
+  <div class="box"><svg id="full" viewBox="-200 -1080 400 1110"></svg><div class="cap">Rest pose</div></div>
+  <div class="heads" id="heads"></div>
+  <div class="vis" id="vis"></div>
+</div>
+<script src="kesarpur.js"></script>
+<script src="flatkit.js"></script>
+<script src="chars/_extras.js"></script>
+<script>
+  const who = new URLSearchParams(location.search).get('c') || 'nikhil';
+  document.write(`<script src="chars/${who}.js"><\/script>`);
+</script>
+<script>
+{
+  const def = K.chars[who];
+  document.getElementById('t').textContent = def.name + ' · code rig model sheet';
+  if (def.bg) document.querySelectorAll('.box').forEach(b => b.style.background = def.bg);
+  if (def.fullBox) document.getElementById('full').setAttribute('viewBox', def.fullBox);
+  if (def.ground) K.el('ellipse', { cx: 0, cy: 6, rx: 150, ry: 18, fill: def.ground }, document.getElementById('full'));
+  new K.Character(def, document.getElementById('full')).set(def.sheetFull || {});
+  const H = document.getElementById('heads');
+  const hv = def.headBox || '-180 -1095 360 405';
+  const poses = def.sheetPoses || {};
+  for (const ex of (def.sheetExpr || ['deadpan', 'shocked', 'irritated', 'smile', 'tired', 'suspicious'])) {
+    if (!def.expressions[ex]) continue;
+    const d = document.createElement('div'); d.className = 'box';
+    d.innerHTML = `<svg viewBox="${hv}"></svg><div class="cap">${ex}</div>`; H.appendChild(d);
+    new K.Character(def, d.querySelector('svg')).set(Object.assign({ expr: ex, lean: 0, head: 0 }, poses[ex] || {}));
+  }
+  const V = document.getElementById('vis');
+  for (const v of ['X', 'A', 'B', 'C', 'D', 'E', 'F', 'G', 'H']) {
+    const d = document.createElement('div'); d.className = 'box';
+    d.innerHTML = `<svg viewBox="${def.mouthBox || '-90 -880 180 150'}"></svg><div class="cap">${v}</div>`; V.appendChild(d);
+    new K.Character(def, d.querySelector('svg')).set({ expr: 'neutral', mouth: v, lean: 0, head: 0 });
+  }
+  if (def.bg) document.querySelectorAll('.box').forEach(b => b.style.background = def.bg);
+}
+</script>
+</body></html>

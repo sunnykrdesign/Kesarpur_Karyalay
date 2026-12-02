@@ -1,0 +1,44 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Kesarpur scene</title>
+<style>
+html,body{margin:0;background:#111;height:100%}
+svg{display:block;height:100vh;width:auto;margin:0 auto}
+body.render svg{height:1920px;width:1080px}
+#bar{position:fixed;left:0;right:0;bottom:0;display:flex;gap:8px;padding:8px;background:#000a;color:#fff;font:14px system-ui}
+body.render #bar{display:none}
+#bar input{flex:1}
+</style></head>
+<body>
+<svg id="stage" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg"></svg>
+<div id="bar"><button id="play">Play</button><input id="scrub" type="range" min="0" max="1" step="0.001" value="0"><span id="tc">0.00</span></div>
+<script src="kesarpur.js"></script>
+<script src="flatkit.js"></script>
+<script src="chars/_extras.js"></script>
+<script src="sets.js"></script>
+<script>
+  const qs = new URLSearchParams(location.search);
+  if (qs.has('render')) document.body.classList.add('render');
+  // Load every character the scene asks for, then the scene itself.
+  window.SCENE_FILE = 'scenes/' + (qs.get('s') || 'test_nikhil') + '.js';
+  document.write(`<script src="${SCENE_FILE}"><\/script>`);
+</script>
+<script>
+  for (const c of (window.SCENE_CHARS || [])) document.write(`<script src="chars/${c}.js"><\/script>`);
+</script>
+<script>
+{
+  const scene = window.makeScene();
+  window.SCENE = scene;
+  const stage = document.getElementById('stage');
+  const runner = K.mount(stage, scene);
+  window.seek = t => runner.seek(t);
+  window.sceneInfo = () => ({ fps: scene.fps || 30, duration: scene.duration, audio: (scene.lines || []).filter(l => l.audio).map(l => ({ file: l.audio, start: l.start })), sfx: scene.sfx || [] });
+  const scrub = document.getElementById('scrub'), tc = document.getElementById('tc'), btn = document.getElementById('play');
+  let playing = false, t0 = 0, base = 0;
+  const show = t => { runner.seek(t); scrub.value = t / scene.duration; tc.textContent = t.toFixed(2); };
+  scrub.oninput = () => { playing = false; btn.textContent = 'Play'; show(scrub.value * scene.duration); };
+  btn.onclick = () => { playing = !playing; btn.textContent = playing ? 'Pause' : 'Play'; base = +scrub.value * scene.duration; if (base >= scene.duration - .05) base = 0; t0 = performance.now(); if (playing) requestAnimationFrame(loop); };
+  function loop(now) { if (!playing) return; const t = base + (now - t0) / 1000; if (t >= scene.duration) { playing = false; btn.textContent = 'Play'; show(scene.duration); return; } show(t); requestAnimationFrame(loop); }
+}
+</script>
+</body></html>

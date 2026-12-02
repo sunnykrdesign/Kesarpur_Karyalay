@@ -7,3 +7,4 @@ __pycache__/
 *FanArt*
 img/fanart.png
 anim/work/
+!rig/*.html
