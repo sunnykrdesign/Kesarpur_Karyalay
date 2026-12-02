@@ -227,3 +227,32 @@ SHEETS['pappu'] = dict(
          ("Dhaniram", "Keeps offering him 'deals'"), ("Pradhan ji", "Respects her; she looks out for him"),
          ("Chhotu", "Shares chai and gossip"), ("Village", "Turns him into a local legend")],
 )
+
+SHEETS['chameli'] = dict(
+    num="09", name="Chameli", title="The Goat", role="Pappu's nanny goat · eater of files, fixer of nothing", age="3 yrs",
+    inspired="Original animal character · village desi goat", color="#B5653A",
+    outfit=[("Breed look", "Small-to-medium Indian desi goat, slightly round belly from eating everything"),
+            ("Coat", "Black and white patches, soft brown patch over one eye"),
+            ("Head", "Long floppy ears, short curved horns, small wispy chin beard, big rectangular-pupil eyes"),
+            ("Collar", "Red-and-yellow cotton thread collar with a small brass bell (you hear her before you see her)"),
+            ("Signature prop", "A half-eaten government form hanging from her mouth")],
+    palette=[("#1F1C1A", "Black patch"), ("#F1ECE2", "White coat"), ("#8A5A3A", "Brown eye patch"),
+             ("#C0392B", "Red thread"), ("#E0B23A", "Brass bell"), ("#D9A18A", "Pink nose & ears")],
+    persona="Belongs to Pappu but behaves like she owns the village. Walks into the panchayat office whenever the door is open "
+            "and eats whatever paper is lying around, usually the one file everybody needs. Stubborn: once she sits, nobody can "
+            "move her. Bleats at exactly the wrong moment, especially during speeches. Has a special dislike for Jagdish "
+            "and a soft spot for Chhotu, who feeds her rotis.",
+    traits=["Eats paperwork", "Unmovable", "Perfectly timed bleats", "Fake innocence",
+            "Headbutts Jagdish", "Follows Chhotu for rotis"],
+    lines=["\"Meeehh.\" (during the MLA's speech)", "*chews slowly while Sachiv ji searches for the file*",
+           "*bell jingles* (everyone: \"Chameli!!\")"],
+    voice="Short, sharp bleats. A long, dramatic \"meeehh\" for comedy beats. Brass bell jingle as her entry sound.",
+    expr=["Innocent blink", "Stubborn", "Loud bleat", "Sleepy", "Mischievous side-eye", "Startled"],
+    sets=["Panchayat office doorway, half inside", "Under the neem tree, chewing", "Village lane, blocking Sachiv ji's bike",
+          "Gram sabha, front row, uninvited"],
+    rules=["Always draw the brass bell", "Never talks: only bleats and reactions", "Default face = calm chewing",
+           "Animal-realistic body, only the eyes & face are cartoon-expressive"],
+    rel=[("Pappu", "Her owner, can't control her"), ("Sachiv ji", "She eats his files; he's given up"),
+         ("Chhotu", "Feeds her rotis; she follows him"), ("Jagdish", "Her favourite headbutt target"),
+         ("Moti (dog)", "Frenemy: they chase each other daily"), ("Kids", "Ride-attempts end badly")],
+)
