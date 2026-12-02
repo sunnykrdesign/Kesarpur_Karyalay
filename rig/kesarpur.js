@@ -34,7 +34,7 @@
     </filter>
     <filter id="k-grain" x="-5%" y="-5%" width="110%" height="110%" color-interpolation-filters="sRGB">
       <feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="2" seed="3" result="n"/>
-      <feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .3 -.12" result="g"/>
+      <feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .22 -.09" result="g"/>
       <feComposite in="g" in2="SourceAlpha" operator="in" result="gi"/>
       <feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="gi"/></feMerge>
     </filter>

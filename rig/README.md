@@ -3,13 +3,17 @@
 Each character is rebuilt as layered SVG with jointed parts, so poses, expressions and mouth shapes are all set from code.
 Scenes are written as small timeline files and rendered to a 1080×1920 MP4. Audio, meaning voices and sound effects, comes from ElevenLabs.
 
-**Status:** only Nikhil (Sachiv ji) is built so far. He's the prototype for the other 15.
+**Status:** all 16 characters are built in the flat style: Nikhil plus 13 people from `flatkit.js`, and Chameli the goat and Moti the dog as side-view quadruped rigs. See `out/cast_lineup.png` and `out/sheet_<id>.png`.
+(The first painted-style Nikhil, `chars/nikhil.js`, is kept for reference only.)
 
 ## Files
 | File | What it is |
 |---|---|
 | `kesarpur.js` | Engine: the `Character` class, eyes, brows, the 9 mouth shapes, expression tweening, auto-blink, timeline, lip sync |
-| `chars/nikhil.js` | Nikhil's drawing, rest pose and 6 expressions (deadpan, shocked, irritated, smile, tired, suspicious) |
+| `flatkit.js` | `K.flat.human(cfg)`: builds a flat-style person from build, face, hair, clothes, accessories and props. Also has the expression presets (`ex`), fabric patterns and hand props |
+| `chars/_extras.js` | Shared accessories (gamchha, chains, beads, satchel, saree pallu) and the quadruped leg helpers |
+| `chars/<id>.js` | One file per character: `nikhil_flat`, `kamla`, `bablu`, `ramesh`, `jagdish`, `chhotu`, `guddi`, `pappu`, `mla`, `masterji`, `amma`, `sunita`, `lallan`, `block`, `chameli`, `moti` |
+| `lineup.html` | Everyone side by side (`out/cast_lineup.png`) |
 | `sets.js` | Paper-cut sets drawn in code (office, desk) and the caption strip |
 | `scenes/*.js` | One file per scene: cast, keyframes, dialogue lines, SFX |
 | `scene.html` | Open it in a browser to scrub and play a scene (`scene.html?s=test_nikhil`) |
@@ -50,6 +54,12 @@ Mouth shapes follow the Rhubarb set: A (M/B/P) · B · C (E) · D (A) · E (O) �
 4. Without either one, timing is guessed from the text, which is good enough for blocking a scene.
 
 ## Adding a character
-Copy `chars/nikhil.js` and redraw the parts in `build()`. Keep the part names, because the engine drives them:
-`upper`, `head`, `armL/R`, `legL/R`, `eyeL/R`, `browL/R`, `mouth`, `blushL/R`.
-Then add the expressions from their sheet in `sheets.py`.
+Copy any file in `chars/` (for example `ramesh.js`) and change the config: `body`, `skin`, `face`, `hair`, `top`, `overlay`, `bottom`, `feet`, `wrist`, `glasses`, `bindi`, `draw` hooks for props, `rest` pose, `sheetExpr` and `expressions` (`ex('preset', {tweaks})`).
+Check it with `node shot.js "model_sheet.html?c=<id>" out/sheet_<id>.png`.
+
+**Animals:** front legs are `armL/armR` and hind legs are `legL/legR` (L is the far side). Extra pose keys:
+- `tail` and `ear` add angle; ears also droop with worried brows.
+- Chameli has `paper: 1`, the half-eaten form in her mouth.
+- Moti has `tongue: 1`.
+
+**Scenes:** list the ids in `SCENE_CHARS`. `scene.html` already loads `flatkit.js` and `_extras.js`.
