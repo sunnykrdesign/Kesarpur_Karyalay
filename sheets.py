@@ -112,3 +112,32 @@ SHEETS['kamla'] = dict(
          ("Guddi", "Her niece, her pride"), ("Up-Pradhan", "Trusts him completely"),
          ("Dhaniram", "Her rival's target"), ("Sunita Didi", "Her ally for women's issues")],
 )
+
+SHEETS['jagdish'] = dict(
+    num="05", name="Jagdish", title="The Main Rival", role="Leader of the opposition camp · the loudest man in the gram sabha", age="50",
+    inspired="Inspired by: the village rival type", color="#3F6E4A",
+    outfit=[("Shirt", "Light blue-and-white thin vertical striped full-sleeve collared shirt, sleeves rolled, top button open"),
+            ("Gamchha", "Dark green and white checked cotton gamchha around the neck, over both shoulders. Never without it"),
+            ("Trousers", "Plain grey trousers"),
+            ("Footwear", "Worn brown chappals"),
+            ("Hair & beard", "Oiled salt-and-pepper hair combed back, slightly receding; thick grey-black moustache; short salt-and-pepper stubble")],
+    palette=[("#C9D6E3", "Blue stripe shirt"), ("#3F6E4A", "Green gamchha"), ("#F2F0EA", "Gamchha check"),
+             ("#7A7D80", "Grey trousers"), ("#6B6560", "Salt & pepper"), ("#B07C55", "Sun-tanned skin")],
+    persona="The man who is against everything the panchayat does. Self-appointed voice of the people and leader of his own "
+            "small camp, he turns every complaint into a public scene: finger raised, voice rising, gamchha flying. "
+            "Feels the village never gave him the respect he deserves, and blames the Pradhan family for it. "
+            "Loud and dramatic, but the village secretly enjoys his outbursts, and once in a while his complaints are actually right.",
+    traits=["Finger-pointing rants", "Grudge holder", "Crowd puller", "Drama in every meeting",
+            "Quick to take offence", "Secretly sentimental"],
+    lines=["\"Hum chup nahi baithenge, haan!\"", "\"Ye panchayat hai ki tamasha?\"",
+           "\"Poora gaon gawah hai!\""],
+    voice="High-pitched and indignant. Starts reasonable, rises within two sentences into a full rant. Fast rural UP Hindi.",
+    expr=["Angry rant", "Smug grin", "Suspicious", "Shocked", "Fake-polite namaste", "Sulking"],
+    sets=["Outside the panchayat office wall, mid-complaint", "Front row of the gram sabha, standing up",
+          "Chai stall surrounded by his camp", "Village lane, stopping people to complain"],
+    rules=["Gamchha over both shoulders in every scene", "Striped blue shirt is his signature",
+           "Default face = indignant, mouth half open", "Comedic rival, never truly dangerous"],
+    rel=[("Pradhan ji", "Wants her out of the chair"), ("Pradhan-pati", "Old grudge, trades insults"),
+         ("Sachiv ji", "Brings him a new complaint every day"), ("Dhaniram", "His right-hand man and rumour supplier"),
+         ("MLA", "Hopes for his backing"), ("Villagers", "His audience, half amused, half convinced")],
+)
