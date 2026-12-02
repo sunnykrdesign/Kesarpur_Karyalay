@@ -169,3 +169,32 @@ SHEETS['chhotu'] = dict(
          ("Pradhan-pati", "Respects him, a little scared of him"), ("Jagdish", "Avoids him at all costs"),
          ("His wife", "Mentioned in every second sentence"), ("Villagers", "Knows every one of them by name")],
 )
+
+SHEETS['guddi'] = dict(
+    num="07", name="Guddi", title="Pradhan's Niece", role="Educated, quiet, sharp · the slow-burn connection", age="22",
+    inspired="Inspired by: the Pradhan's daughter type", color="#8E2A5A",
+    outfit=[("Outfit 1", "Deep wine/magenta cotton kurta with small white flower-dot print and gold-embroidered front placket, "
+                         "under a cream sleeveless knitted woollen jacket with pastel floral embroidery; blue jeans"),
+            ("Outfit 2", "Sage-green straight kurta with small red floral print; blue jeans"),
+            ("Footwear", "Simple flat sandals"),
+            ("Hair", "Very long straight dark-brown hair, middle parting, worn loose over one shoulder"),
+            ("Details", "Small dot bindi, small silver drop earrings, thin gold bangle, cloth shoulder bag, notebook")],
+    palette=[("#8E2A5A", "Wine kurta"), ("#EFE6D2", "Cream jacket"), ("#8FA88C", "Sage kurta"),
+             ("#B5413A", "Red flower print"), ("#3C4E6B", "Denim"), ("#3A2A22", "Hair")],
+    persona="Educated, composed and observant. Rarely talks, but when she does it's the sharpest line in the room. "
+            "Studying for her own future and refuses to be anyone's 'good girl' project. Small, shy moments with Sachiv ji "
+            "grow into a sweet, unspoken connection the whole village notices before the two of them do.",
+    traits=["Few words, sharp ones", "Calm stare", "Studies hard", "Quietly independent",
+            "Shy around Sachiv ji", "Sees through Jagdish"],
+    lines=["\"Aap sach mein chale jayenge?\"", "\"Itna bhi mushkil nahi hai, Sachiv ji.\"",
+           "\"Gaon wale kuch bhi bolte hain.\""],
+    voice="Soft, calm and clear. Speaks slowly, never raises her voice; dry humour in a whisper.",
+    expr=["Talking smile", "Calm serious stare", "Shy smile", "Raised eyebrow", "Gentle laugh", "Worried"],
+    sets=["Pradhan's house verandah", "Walking past the panchayat office with books",
+          "Water tank / village lane at sunset", "Gram sabha, sitting with the women"],
+    rules=["Hair always long and loose", "Calm posture, hands rarely move",
+           "Default face = calm, slightly amused", "Romance only through looks and silences"],
+    rel=[("Pradhan ji", "Her aunt, close and protective"), ("Pradhan-pati", "Her uncle, worries about her future"),
+         ("Sachiv ji", "Unspoken connection"), ("Chhotu", "Teases him gently"),
+         ("Jagdish", "Spreads rumours about her; she ignores him"), ("Village women", "Always guessing about her wedding")],
+)
